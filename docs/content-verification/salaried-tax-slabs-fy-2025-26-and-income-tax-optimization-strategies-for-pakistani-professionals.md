@@ -1,7 +1,7 @@
 # Content Verification: Salaried Tax Slabs FY 2025-26 and Income Tax Optimization Strategies for Pakistani Professionals
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: Federal Board of Revenue (FBR), Ministry of Finance
 

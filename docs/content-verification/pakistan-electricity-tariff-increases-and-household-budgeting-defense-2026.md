@@ -1,7 +1,7 @@
 # Content Verification: Pakistan electricity tariff increases and household budgeting defense 2026
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `pakistan-electricity-tariff-increases-and-household-budgeting-defense-2026`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: National Electric Power Regulatory Authority (NEPRA), Ministry of Energy (Power Division)
 

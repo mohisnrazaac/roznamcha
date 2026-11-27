@@ -45,7 +45,7 @@ const sections = [
         title: 'Google advertising and third-party measurement',
         body: 'To fund our independent research, server hosting, and free public financial tools, we partner with Google AdSense to display advertisements on designated public content pages.',
         bullets: [
-            'Third-party vendors, including Google, use cookies and web beacons to serve advertisements based on a user’s prior visits to our website or other websites across the Internet.',
+            'Third-party vendors, including Google, use cookies and web beacons to serve advertisements based on a user’s prior visits to our website or other websites across the Internet. Google and its partner networks use cookies to serve and measure ads effectively.',
             'Google’s use of advertising cookies enables it and its partners to serve relevant ads to users based on their navigation history across our site and other online properties.',
             <span>
                 To understand how Google collects and uses information across partner websites and apps, review the official guide at{' '}
@@ -69,7 +69,16 @@ const sections = [
                 >
                     aboutads.info
                 </a>{' '}
-                or adjusting preferences in Google Ad Settings.
+                or managing their ad settings directly at{' '}
+                <a
+                    href="https://adssettings.google.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#001a4a] underline hover:no-underline"
+                >
+                    adssettings.google.com
+                </a>
+                .
             </span>,
             'Advertising scripts and slots are strictly disabled across sensitive surfaces including login, registration, user account dashboards, legal policy pages, and noindexed blog articles.',
         ],

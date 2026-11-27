@@ -1,7 +1,7 @@
 # Content Verification: How Pakistani Families Can Control Monthly Expenses (2026 Comprehensive Guide)
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `pakistani-family-monthly-expense-control`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: Pakistan Bureau of Statistics (PBS), NEPRA, SECP
 

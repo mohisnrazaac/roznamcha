@@ -1,7 +1,7 @@
 # Content Verification: گھر کا ماہانہ بجٹ کیسے بنائیں | پاکستانی گھرانوں کے لیے 2026 کی مکمل اور عملی گائیڈ
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `ghar-ka-monthly-budget`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: Pakistan Bureau of Statistics (PBS), State Bank of Pakistan (SBP), SECP
 

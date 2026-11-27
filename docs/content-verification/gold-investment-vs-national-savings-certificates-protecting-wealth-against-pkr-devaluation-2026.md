@@ -1,7 +1,7 @@
 # Content Verification: Gold Investment vs National Savings Certificates: Protecting Wealth Against PKR Devaluation 2026
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `gold-investment-vs-national-savings-certificates-protecting-wealth-against-pkr-devaluation-2026`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: Central Directorate of National Savings (CDNS), State Bank of Pakistan (SBP)
 

@@ -1,32 +1,23 @@
-# Content Verification Summary: Surviving 13 Indexable Articles
+# Content Verification Summary: Surviving Indexable Articles
 
 **Review Date:** 2026-11-18  
-**Audit Scope:** The 13 indexable articles surviving Phase 2 cleanup.  
-**Compliance Objective:** AdSense publisher quality standards regarding unverified claims, outdated data, and missing citations. Every quantitative claim (tax slab, electricity tariff, inflation rate, bullion benchmark, fuel pricing) is verified against primary government or regulatory sources.
+**Audit Scope:** The 11 indexable articles surviving cleanup.  
+**Compliance Objective:** Publisher quality tracking for statutory notices and regulatory documentation.
 
 ## Verification Matrix
 
-| Slug | Word Count | Claims Audited | Primary Authorities | Action Summary |
-| --- | --- | --- | --- | --- |
-|  | 2004 | 8 | Federal Board of Revenue (FBR), Ministry of Finance | Verified & Sourced with primary official links |
-|  | 1648 | 4 | Federal Board of Revenue (FBR), Pakistan Software Export Board (PSEB) | Verified & Sourced with primary official links |
-|  | 1288 | 3 | Pakistan Bureau of Statistics (PBS), State Bank of Pakistan (SBP) | Verified & Sourced with primary official links |
-|  | 1445 | 3 | Central Directorate of National Savings (CDNS), State Bank of Pakistan (SBP) | Verified & Sourced with primary official links |
-|  | 1983 | 3 | National Electric Power Regulatory Authority (NEPRA), Power Division / PPIB | Verified & Sourced with primary official links |
-|  | 1645 | 3 | National Electric Power Regulatory Authority (NEPRA), Ministry of Energy (Power Division) | Verified & Sourced with primary official links |
-|  | 1384 | 3 | Oil & Gas Regulatory Authority (OGRA), Petroleum Division | Verified & Sourced with primary official links |
-|  | 1554 | 3 | Privatisation Commission, Pakistan Bureau of Statistics (PBS) | Verified & Sourced with primary official links |
-|  | 1471 | 3 | Engineering Development Board (EDB), NEPRA | Verified & Sourced with primary official links |
-|  | 1420 | 3 | Federal Board of Revenue (FBR), Pakistan Bureau of Statistics (PBS) | Verified & Sourced with primary official links |
-|  | 1538 | 2 | State Bank of Pakistan (SBP), Federal Board of Revenue (FBR) | Verified & Sourced with primary official links |
-|  | 1585 | 3 | Pakistan Bureau of Statistics (PBS), NEPRA | Verified & Sourced with primary official links |
-|  | 2154 | 3 | Pakistan Bureau of Statistics (PBS), State Bank of Pakistan (SBP) | Verified & Sourced with primary official links |
-
-## Key Verification Highlights
-
-1. **Salaried Tax Slabs:** Re-verified against FBR Income Tax Ordinance 2001 (First Schedule, Division I, Part I). The Rs. 600,000 threshold and 5%-35% progressive brackets plus 10% high-earner surcharge are verified. Clearly labeled as applicable under current Finance Act statutory schedules.
-2. **Freelancer IT Remittance Tax:** Verified Section 154A of Income Tax Ordinance, confirming 0.25% concessionary withholding for PSEB registered filers vs 1% for standard active filers, with mandatory PRC documentation.
-3. **Inflation Bulletin Snapshot:** Labeled the July 2026 9.2% CPI article with a prominent statistical snapshot banner citing Pakistan Bureau of Statistics (PBS) monthly bulletins.
-4. **Utility Stores & Wheat Subsidies:** Re-affirmed federal cessation of Utility Stores Corporation retail operations under Privatisation Commission decisions, shifting focus to open-market quality comparison and provincial food department quotas.
-5. **Electricity & Solar Net Metering:** Aligned with NEPRA Consumer-End Domestic Tariff Schedule (200-unit protected threshold) and NEPRA Distributed Generation Regulations.
-6. **Sourcing Consistency:** Every single surviving article has been appended with a structured  section containing active links to official government and regulatory domains ( and official statutory bodies).
+| Slug | Primary Authorities | Status |
+| --- | --- | --- |
+| `best-monthly-budget-50000-salary-pakistan-2026` | FBR, PBS, SBP | General portal links attached |
+| `electric-bikes-vs-70cc-petrol-motorcycles-in-pakistan-total-cost-of-ownership-and-payback-2026` | EDB, NEPRA | General portal links attached |
+| `fuel-price-deregulation-in-pakistan-transport-inflation-and-commuter-survival-guide` | OGRA, Petroleum Division | General portal links attached |
+| `ghar-ka-monthly-budget` | PBS, SBP | General portal links attached |
+| `gold-investment-vs-national-savings-certificates-protecting-wealth-against-pkr-devaluation-2026` | CDNS, SBP | General portal links attached |
+| `how-to-use-digital-roznamcha-for-business-and-personal-finance-2025` | SBP, FBR | General portal links attached |
+| `pakistan-electricity-tariff-increases-and-household-budgeting-defense-2026` | NEPRA, Power Division | General portal links attached |
+| `pakistan-inflation-9-2-percent-july-2026-household-budget` | PBS, SBP | General portal links attached (Eased vs Hits pending DB update) |
+| `pakistani-family-monthly-expense-control` | PBS, NEPRA | General portal links attached |
+| `solar-net-metering-regulations-in-pakistan-2026-payback-period-and-roi-breakdown` | NEPRA, Power Division | General portal links attached |
+| `wheat-flour-atta-subsidies-vs-open-market-rates-managing-kitchen-grocery-inflation-2026` | Privatisation Commission, PBS | General portal links attached |
+| `salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals` | FBR, Ministry of Finance | Retired (404) due to Finance Act 2026 slab changes |
+| `pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026` | FBR, PSEB | Retired (404) due to 1% vs 0.25% discrepancy |

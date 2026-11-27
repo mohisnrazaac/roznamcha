@@ -107,7 +107,7 @@ export default function EditorialPolicy({ seo, jsonLd, contactEmail = 'support@r
                 <nav aria-label="Related transparency links" className="border-t border-slate-200 pt-6 flex flex-wrap gap-4 text-sm font-medium text-[#001a4a]">
                     <Link href="/methodology" className="hover:underline">Methodology &amp; Sources →</Link>
                     <Link href="/about" className="hover:underline">About the Author →</Link>
-                    <Link href="/contact" className="hover:underline">Contact Editorial Team →</Link>
+                    <Link href="/contact" className="hover:underline">Contact us →</Link>
                     <Link href="/tools/monthly-household-budget-calculator" className="hover:underline">Budget Calculator →</Link>
                 </nav>
             </section>

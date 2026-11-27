@@ -53,13 +53,12 @@ export default function BlogShow(props) {
                         <p className="text-xs uppercase tracking-[0.4em] text-[#001a4a]/70">Roznamcha Blog</p>
                         <div className="flex flex-wrap gap-2 text-xs text-[#001a4a]">
                             {post?.categories?.map((category) => (
-                                <Link
+                                <span
                                     key={category.id}
-                                    href={route('public.blog.category', { slug: category.slug })}
-                                    className="rounded-full border border-[#001a4a]/20 bg-white/80 px-3 py-1 font-semibold hover:bg-[#001a4a]/5"
+                                    className="rounded-full border border-[#001a4a]/20 bg-white/80 px-3 py-1 font-semibold"
                                 >
                                     {category.name}
-                                </Link>
+                                </span>
                             ))}
                         </div>
                         <h1 className="max-w-3xl text-3xl font-bold leading-tight text-[#001a4a] sm:text-4xl">{post?.title}</h1>

@@ -1,7 +1,7 @@
 # Content Verification: Electric Bikes vs 70cc Petrol Motorcycles in Pakistan: Total Cost of Ownership and Payback 2026
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `electric-bikes-vs-70cc-petrol-motorcycles-in-pakistan-total-cost-of-ownership-and-payback-2026`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: Engineering Development Board (EDB), NEPRA, OGRA
 

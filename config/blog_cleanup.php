@@ -38,6 +38,8 @@ return [
         'ghar-ka-mahana-budget-kaise-banaye-pakistani-guide' => 'pakistani-family-monthly-expense-control',
     ],
     'remove_slugs' => [
+        'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals',
+        'pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026',
         'inverter-ac-vs-non-inverter-power-consumption-practical-testing-for-pakistani-summer-loads',
         'kameti-bc-vs-islamic-mutual-funds-gold-2026',
         'reduce-kitchen-inflation-ration-buying-pakistan',

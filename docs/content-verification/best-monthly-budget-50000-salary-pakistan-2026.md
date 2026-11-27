@@ -1,7 +1,7 @@
 # Content Verification: Best Monthly Budget for a Rs. 50,000 Salary in Pakistan (2026 Blueprint)
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `best-monthly-budget-50000-salary-pakistan-2026`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: Federal Board of Revenue (FBR), Pakistan Bureau of Statistics (PBS), State Bank of Pakistan (SBP)
 

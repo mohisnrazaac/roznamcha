@@ -1,7 +1,7 @@
 # Content Verification: Solar Net Metering Regulations in Pakistan 2026: Payback Period and ROI Breakdown
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `solar-net-metering-regulations-in-pakistan-2026-payback-period-and-roi-breakdown`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: National Electric Power Regulatory Authority (NEPRA), Power Division / PPIB
 

@@ -33,7 +33,6 @@ class StaggerAndAlignBlogDatesCommand extends Command
         $staggerSchedule = [
             'gold-investment-vs-national-savings-certificates-protecting-wealth-against-pkr-devaluation-2026' => '2026-09-13 14:00:00',
             'electric-bikes-vs-70cc-petrol-motorcycles-in-pakistan-total-cost-of-ownership-and-payback-2026' => '2026-09-15 11:30:00',
-            'pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026' => '2026-09-17 12:31:00',
             'automobile-fuel-efficiency-and-cng-retrofitting-economics-in-pakistan-2026' => '2026-09-20 16:45:00',
             'solar-battery-storage-economics-in-pakistan-lifepo4-vs-tubular-battery-roi-2026' => '2026-09-24 10:15:00',
         ];

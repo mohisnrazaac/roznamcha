@@ -97,9 +97,12 @@ class PublicPageSeoHeadTest extends TestCase
         $response->assertSee('"dateModified":"'.$publishedIso.'"', false);
 
         // When a reviewed date is configured, dateModified reflects the reviewed date
+        config(['content_review.reviewed' => [
+            'test-reviewed-post' => '2026-11-18',
+        ]]);
         $reviewedPost = BlogPost::factory()->published()->create([
             'title' => 'Reviewed Tax Slabs Post',
-            'slug' => 'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals',
+            'slug' => 'test-reviewed-post',
             'seo_title' => 'Reviewed Tax Slabs',
             'seo_description' => 'Reviewed Tax Slabs description',
             'content' => 'Reviewed tax slabs content',

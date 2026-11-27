@@ -75,6 +75,33 @@ jobs:
           rm -f public/hot || true
           npm run build
 
+      - name: Validate built manifest
+        run: |
+          node -e "
+            const fs = require('fs');
+            const manifestPath = 'public/build/manifest.json';
+            if (!fs.existsSync(manifestPath)) {
+              console.error('FAIL: public/build/manifest.json does not exist');
+              process.exit(1);
+            }
+            const stat = fs.statSync(manifestPath);
+            if (stat.size < 1000) {
+              console.error('FAIL: public/build/manifest.json size is ' + stat.size + ' bytes (< 1000 bytes)');
+              process.exit(1);
+            }
+            const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+            const entry = manifest['resources/js/app.jsx'];
+            if (!entry || !entry.file) {
+              console.error('FAIL: resources/js/app.jsx entry missing in manifest.json');
+              process.exit(1);
+            }
+            if (!fs.existsSync('public/build/' + entry.file)) {
+              console.error('FAIL: Entry file named in manifest is missing: public/build/' + entry.file);
+              process.exit(1);
+            }
+            console.log('PASS: manifest.json is ' + stat.size + ' bytes and entry file exists: ' + entry.file);
+          "
+
       - name: Prepare deploy bundle
         run: bash scripts/prepare-deploy.sh deploy_bundle .
 

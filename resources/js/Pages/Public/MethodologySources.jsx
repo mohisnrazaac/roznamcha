@@ -185,7 +185,7 @@ export default function MethodologySources({ seo, jsonLd, contactEmail = 'suppor
                 <nav aria-label="Related transparency links" className="border-t border-slate-200 pt-6 flex flex-wrap gap-4 text-sm font-medium text-[#001a4a]">
                     <Link href="/editorial-policy" className="hover:underline">Editorial Policy &amp; Review Standards →</Link>
                     <Link href="/about" className="hover:underline">About the Founder →</Link>
-                    <Link href="/contact" className="hover:underline">Contact Editorial Team →</Link>
+                    <Link href="/contact" className="hover:underline">Contact us →</Link>
                     <Link href="/tools/electricity-bill-estimator" className="hover:underline">Electricity Estimator →</Link>
                     <Link href="/tools/solar-net-metering-roi-calculator" className="hover:underline">Solar ROI Calculator →</Link>
                 </nav>

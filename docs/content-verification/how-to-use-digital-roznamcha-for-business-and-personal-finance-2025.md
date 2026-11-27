@@ -1,7 +1,7 @@
 # Content Verification: How to Use Digital Roznamcha for Business and Personal Finance (2026 Blueprint)
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `how-to-use-digital-roznamcha-for-business-and-personal-finance-2025`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: State Bank of Pakistan (SBP), Federal Board of Revenue (FBR), SECP
 

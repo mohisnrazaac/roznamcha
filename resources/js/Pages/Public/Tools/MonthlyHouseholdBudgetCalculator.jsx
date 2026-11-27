@@ -582,7 +582,7 @@ export default function MonthlyHouseholdBudgetCalculator({ defaults, initialResu
                 ]}
                 relatedBlogs={[
                     { title: 'Best Monthly Budget for Rs 50,000 Salary in Pakistan (2026)', href: '/blog/best-monthly-budget-50000-salary-pakistan-2026' },
-                    { title: 'Salaried Tax Slabs FY 2025-26 & Income Tax Optimization', href: '/blog/salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals' },
+                    { title: 'Pakistan Electricity Tariff Increases & Household Budgeting Defense', href: '/blog/pakistan-electricity-tariff-increases-and-household-budgeting-defense-2026' },
                     { title: 'Ghar Ka Monthly Budget Guide', href: '/blog/ghar-ka-monthly-budget' },
                     { title: 'Pakistani Family Monthly Expense Control', href: '/blog/pakistani-family-monthly-expense-control' }
                 ]}

@@ -73,7 +73,7 @@ done
 
 echo "== Phase 2 retired, redirect, and sitemap checks =="
 sm_count=$(echo "$sm" | grep -c '<loc>')
-[ "$sm_count" -eq 29 ] && echo "PASS  sitemap URL count is 29" || { echo "FAIL  sitemap URL count is $sm_count (expected 29)"; FAIL=1; }
+[ "$sm_count" -eq 27 ] && echo "PASS  sitemap URL count is 27" || { echo "FAIL  sitemap URL count is $sm_count (expected 27)"; FAIL=1; }
 echo "$sm" | grep -q 'category/household-budgeting' && { echo "FAIL  thin household-budgeting category in sitemap"; FAIL=1; } || echo "PASS  no household-budgeting category in sitemap"
 echo "$sm" | grep -q 'category/technology' && { echo "FAIL  thin technology category in sitemap"; FAIL=1; } || echo "PASS  no technology category in sitemap"
 
@@ -95,10 +95,16 @@ done
 code_404=$(curl -sI -A "$UA" "$BASE/blog/inverter-ac-vs-non-inverter-power-consumption-practical-testing-for-pakistani-summer-loads?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
 [ "$code_404" = "404" ] && echo "PASS  inverter-ac article is 404" || { echo "FAIL  inverter-ac article returned $code_404 (expected 404)"; FAIL=1; }
 
+salaried_404=$(curl -sI -A "$UA" "$BASE/blog/salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
+[ "$salaried_404" = "404" ] && echo "PASS  salaried tax article is 404" || { echo "FAIL  salaried tax article returned $salaried_404 (expected 404)"; FAIL=1; }
+
+freelancer_404=$(curl -sI -A "$UA" "$BASE/blog/pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
+[ "$freelancer_404" = "404" ] && echo "PASS  freelancer tax article is 404" || { echo "FAIL  freelancer tax article returned $freelancer_404 (expected 404)"; FAIL=1; }
+
 present /blog/how-chatgpt-and-gemini-became-part-of-everyday-life-2026 'meta name="robots" content="noindex,follow"' "chatgpt article is noindex"
 absent /blog/how-chatgpt-and-gemini-became-part-of-everyday-life-2026 '>Advertisement<' "chatgpt article has no ads"
 
-for retired in solar-battery-storage automobile-fuel-efficiency inverter-ac national-savings-schemes-behbood; do
+for retired in solar-battery-storage automobile-fuel-efficiency inverter-ac national-savings-schemes-behbood salaried-tax-slabs-fy-2025-26 pakistani-freelancer-tax-slabs; do
   absent / "$retired" "homepage does not link to $retired"
   absent /blog "$retired" "blog index does not link to $retired"
 done
@@ -135,6 +141,51 @@ present /tools/solar-net-metering-roi-calculator 'https://nepra.org.pk' "solar c
 present /tools/ration-cost-estimator 'https://www.pbs.gov.pk' "ration estimator has PBS official source link"
 present /tools/monthly-household-budget-calculator 'https://www.pbs.gov.pk' "budget calculator has PBS official source link"
 present /tools/school-fees-planner 'https://www.pbs.gov.pk' "school fees planner has PBS official source link"
+
+# Phase B: Manifest & Protected Paths Verification
+echo "== Phase B Manifest & Protected Paths =="
+manifest_content=$(curl -sL -A "$UA" "$BASE/build/manifest.json?_v=$RANDOM")
+manifest_size=${#manifest_content}
+if [ "$manifest_size" -ge 1000 ]; then
+  echo "PASS  /build/manifest.json is $manifest_size bytes (>= 1000)"
+else
+  echo "FAIL  /build/manifest.json is $manifest_size bytes (< 1000)"; FAIL=1
+fi
+
+node_verify=$(node -e "
+  try {
+    const m = JSON.parse(process.argv[1]);
+    const entry = m['resources/js/app.jsx'];
+    if (!entry || !entry.file) { console.log('FAIL:missing_entry'); process.exit(0); }
+    const files = [entry.file, ...(entry.css || [])];
+    console.log(files.join(','));
+  } catch(e) {
+    console.log('FAIL:invalid_json');
+  }
+" "$manifest_content")
+
+if [[ "$node_verify" == FAIL* ]] || [ -z "$node_verify" ]; then
+  echo "FAIL  manifest parsing failed: $node_verify"; FAIL=1
+else
+  IFS=',' read -ra ADDR <<< "$node_verify"
+  for f in "${ADDR[@]}"; do
+    code=$(curl -sI -A "$UA" "$BASE/build/$f?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
+    if [ "$code" = "200" ]; then
+      echo "PASS  manifest asset /build/$f returns 200"
+    else
+      echo "FAIL  manifest asset /build/$f returns $code (expected 200)"; FAIL=1
+    fi
+  done
+fi
+
+for blocked in "/ssr/ssr.js" "/.release" "/build/.vite/manifest.json"; do
+  b_code=$(curl -sI -A "$UA" "$BASE$blocked?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
+  if [ "$b_code" = "403" ]; then
+    echo "PASS  $blocked is 403 Forbidden"
+  else
+    echo "FAIL  $blocked returned $b_code (expected 403)"; FAIL=1
+  fi
+done
 
 # Methodology official links count
 meth_html=$(curl -sL -A "$UA" "$BASE/methodology?_v=$RANDOM")

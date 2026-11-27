@@ -50,13 +50,12 @@ export default function BlogIndex({ posts, categories, seo }) {
                                 <p className="text-base text-slate-700">{post.excerpt}</p>
                                 <div className="flex flex-wrap gap-2 text-xs text-[#001a4a]">
                                     {post.categories?.map((category) => (
-                                        <Link
+                                        <span
                                             key={category.id}
-                                            href={route('public.blog.category', { slug: category.slug })}
-                                            className="rounded-full border border-[#001a4a]/30 px-3 py-1 font-semibold hover:bg-[#001a4a]/5"
+                                            className="rounded-full border border-[#001a4a]/30 px-3 py-1 font-semibold"
                                         >
                                             {category.name}
-                                        </Link>
+                                        </span>
                                     ))}
                                 </div>
                                 <Link

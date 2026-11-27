@@ -1,7 +1,7 @@
 # Content Verification: Wheat Flour (Atta) Subsidies vs Open Market Rates: Managing Kitchen Grocery Inflation 2026
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `wheat-flour-atta-subsidies-vs-open-market-rates-managing-kitchen-grocery-inflation-2026`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: Privatisation Commission, Pakistan Bureau of Statistics (PBS), Provincial Food Departments
 

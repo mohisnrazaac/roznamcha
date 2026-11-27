@@ -1,7 +1,7 @@
 # Content Verification: Pakistan’s Inflation Hits 9.2% in July 2026 – What It Means for Your Household Budget
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `pakistan-inflation-9-2-percent-july-2026-household-budget`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: Pakistan Bureau of Statistics (PBS), State Bank of Pakistan (SBP)
 

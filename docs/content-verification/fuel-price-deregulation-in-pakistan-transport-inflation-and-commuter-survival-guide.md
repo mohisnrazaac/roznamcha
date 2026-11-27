@@ -1,7 +1,7 @@
 # Content Verification: Fuel Price Deregulation in Pakistan: Transport Inflation and Commuter Survival Guide
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `fuel-price-deregulation-in-pakistan-transport-inflation-and-commuter-survival-guide`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: Oil & Gas Regulatory Authority (OGRA), Petroleum Division, Pakistan Bureau of Statistics (PBS)
 

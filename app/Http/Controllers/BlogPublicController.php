@@ -27,6 +27,7 @@ class BlogPublicController extends Controller
             ->through(fn (BlogPost $post) => $this->transformPostSummary($post));
 
         $categories = BlogCategory::whereHas('posts', fn ($q) => $q->publicArchiveVisible())
+            ->whereNotIn('slug', config('roznamcha_seo.search_surface.noindex_blog_category_slugs', []))
             ->orderBy('name')
             ->get(['id', 'name', 'slug']);
 
@@ -306,7 +307,7 @@ class BlogPublicController extends Controller
         $seoTitle = $this->normalizeMetaText($post->seo_title);
 
         if ($seoTitle !== '' && ! $this->looksPlaceholderText($seoTitle)) {
-            return Str::length($seoTitle) > 60 ? Str::limit($seoTitle, 60, '') : $seoTitle;
+            return Str::length($seoTitle) > 48 ? Str::limit($seoTitle, 48, '', true) : $seoTitle;
         }
 
         $fullTitle = "{$headline} | Roznamcha Blog";
@@ -319,7 +320,7 @@ class BlogPublicController extends Controller
             return $shortTitle;
         }
 
-        return Str::limit($headline, 60, '');
+        return Str::limit($headline, 48, '', true);
     }
 
     protected function resolvedHeadline(BlogPost $post): string

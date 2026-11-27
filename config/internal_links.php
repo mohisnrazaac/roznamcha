@@ -92,18 +92,6 @@ return [
             'route_params' => ['slug' => 'wheat-flour-atta-subsidies-vs-open-market-rates-managing-kitchen-grocery-inflation-2026'],
             'description' => 'Navigate fluctuating flour bag prices, provincial releases, and household kitchen expense defense.',
         ],
-        'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals' => [
-            'title' => 'Salaried Tax Slabs FY 2025-26 & Income Tax Optimization Strategies',
-            'route_name' => 'public.blog.show',
-            'route_params' => ['slug' => 'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals'],
-            'description' => 'Detailed tax bracket breakdowns, withholding tax calculations, and legal exemptions for Pakistani salaried workers.',
-        ],
-        'pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026' => [
-            'title' => 'Pakistani Freelancer Tax Slabs, PSEB Registration, and Remittance Guide 2026',
-            'route_name' => 'public.blog.show',
-            'route_params' => ['slug' => 'pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026'],
-            'description' => 'Complete tax filing guide for Pakistani IT freelancers: FBR Section 154A 1% reduced tax, PSEB registration, and PRC compliance.',
-        ],
         'electric-bikes-vs-70cc-petrol-motorcycles-in-pakistan-total-cost-of-ownership-and-payback-2026' => [
             'title' => 'Electric Bikes vs 70cc Petrol Motorcycles in Pakistan: Payback Analysis 2026',
             'route_name' => 'public.blog.show',
@@ -183,12 +171,12 @@ return [
             'expense-tracker-pakistan' => [
                 'ghar-ka-monthly-budget',
                 'best-monthly-budget-50000-salary-pakistan-2026',
-                'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals',
+                'pakistan-electricity-tariff-increases-and-household-budgeting-defense-2026',
                 'pakistani-family-monthly-expense-control',
             ],
             'monthly-household-budget-calculator' => [
                 'best-monthly-budget-50000-salary-pakistan-2026',
-                'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals',
+                'pakistan-electricity-tariff-increases-and-household-budgeting-defense-2026',
                 'ghar-ka-monthly-budget',
                 'pakistani-family-monthly-expense-control',
             ],
@@ -210,9 +198,7 @@ return [
             'pakistani-family-monthly-expense-control' => ['monthly-household-budget-calculator', 'expense-tracker-pakistan', 'ration-cost-estimator'],
             'pakistan-electricity-tariff-increases-and-household-budgeting-defense-2026' => ['electricity-bill-estimator', 'solar-net-metering-roi-calculator'],
             'solar-net-metering-regulations-in-pakistan-2026-payback-period-and-roi-breakdown' => ['solar-net-metering-roi-calculator', 'electricity-bill-estimator'],
-            'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals' => ['monthly-household-budget-calculator', 'expense-tracker-pakistan'],
             'wheat-flour-atta-subsidies-vs-open-market-rates-managing-kitchen-grocery-inflation-2026' => ['ration-cost-estimator', 'monthly-household-budget-calculator'],
-            'pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026' => ['monthly-household-budget-calculator', 'expense-tracker-pakistan'],
             'electric-bikes-vs-70cc-petrol-motorcycles-in-pakistan-total-cost-of-ownership-and-payback-2026' => ['expense-tracker-pakistan', 'monthly-household-budget-calculator'],
             'gold-investment-vs-national-savings-certificates-protecting-wealth-against-pkr-devaluation-2026' => ['monthly-household-budget-calculator', 'expense-tracker-pakistan'],
             'fuel-price-deregulation-in-pakistan-transport-inflation-and-commuter-survival-guide' => ['expense-tracker-pakistan', 'monthly-household-budget-calculator'],
@@ -221,9 +207,8 @@ return [
 
         'blog_to_related_blogs' => [
             'how-to-use-digital-roznamcha-for-business-and-personal-finance-2025' => [
-                'pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026',
                 'best-monthly-budget-50000-salary-pakistan-2026',
-                'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals',
+                'pakistani-family-monthly-expense-control',
                 'ghar-ka-monthly-budget',
             ],
             'best-monthly-budget-50000-salary-pakistan-2026' => [
@@ -238,18 +223,6 @@ return [
                 'gold-investment-vs-national-savings-certificates-protecting-wealth-against-pkr-devaluation-2026',
                 'ghar-ka-monthly-budget',
             ],
-            'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals' => [
-                'pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026',
-                'gold-investment-vs-national-savings-certificates-protecting-wealth-against-pkr-devaluation-2026',
-                'ghar-ka-monthly-budget',
-                'best-monthly-budget-50000-salary-pakistan-2026',
-            ],
-            'pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026' => [
-                'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals',
-                'ghar-ka-monthly-budget',
-                'gold-investment-vs-national-savings-certificates-protecting-wealth-against-pkr-devaluation-2026',
-                'how-to-use-digital-roznamcha-for-business-and-personal-finance-2025',
-            ],
             'electric-bikes-vs-70cc-petrol-motorcycles-in-pakistan-total-cost-of-ownership-and-payback-2026' => [
                 'fuel-price-deregulation-in-pakistan-transport-inflation-and-commuter-survival-guide',
                 'ghar-ka-monthly-budget',
@@ -257,8 +230,8 @@ return [
                 'pakistan-inflation-9-2-percent-july-2026-household-budget',
             ],
             'gold-investment-vs-national-savings-certificates-protecting-wealth-against-pkr-devaluation-2026' => [
-                'salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals',
-                'pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026',
+                'fuel-price-deregulation-in-pakistan-transport-inflation-and-commuter-survival-guide',
+                'pakistan-electricity-tariff-increases-and-household-budgeting-defense-2026',
                 'pakistan-inflation-9-2-percent-july-2026-household-budget',
                 'ghar-ka-monthly-budget',
             ],

@@ -1,7 +1,7 @@
 # Content Verification: Pakistani Freelancer Tax Slabs, PSEB Registration, and Foreign Remittance Withholding Guide 2026
 
-- **Slug**: 
-- **Status**: VERIFIED & SOURCED
+- **Slug**: `pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026`
+- **Status**: SOURCED (PENDING PRIMARY VERIFICATION)
 - **Review Date**: 2026-11-18
 - **Regulatory Bodies & Authorities**: Federal Board of Revenue (FBR), Pakistan Software Export Board (PSEB), State Bank of Pakistan (SBP)
 
