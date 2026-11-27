@@ -11,6 +11,11 @@
     RewriteCond %{HTTP_HOST} ^(?:www\.)?roznamcha\.pk$ [NC]
     RewriteRule ^(.*)$ https://roznamcha.pk/$1 [L,R=301]
 
+    # Block sensitive deployment, seed runner, database artifacts, SSR daemon, release marker, and internal vite build directories
+    RewriteRule ^(?:.*-runner\.php|.*\.sql|.*\.zip)$ - [F,L,NC]
+    RewriteRule ^(ssr|\.release)(?:/|$) - [F,L,NC]
+    RewriteRule ^build/\.vite(?:/|$) - [F,L,NC]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -27,13 +32,6 @@
     # Allow direct serving of built Vite assets
     RewriteCond %{REQUEST_URI} ^build/
     RewriteRule ^ - [L]
-
-    # Block sensitive deployment, seed runner, and database artifacts
-    RewriteRule ^(?:.*-runner\.php|.*\.sql|.*\.zip)$ - [F,L,NC]
-
-    # Block SSR daemon, release marker, and internal vite build directories
-    RewriteRule ^(ssr|\.release)(/|$) - [F,L]
-    RewriteRule ^build/\.vite(/|$) - [F,L]
 
     # Send Requests To Front Controller...
     # Route XML sitemap endpoints through Laravel even if stale static files exist.
