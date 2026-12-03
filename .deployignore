@@ -23,3 +23,4 @@ phpunit.xml
 Dockerfile*
 README.md
 AGENTS.md
+public/ssr/

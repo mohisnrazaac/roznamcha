@@ -84,8 +84,9 @@ Executes the full invalidation pipeline:
    ```
 3. **Upload Bundle & Refresh Script**:
    - Upload compiled `public/build/` to `rozapp/public/build/`. Note: `/home/roznamch/public_html/build` is a symlink pointing to `/home/roznamch/rozapp/public/build`, ensuring web assets (`app-*.css`, `app-*.js`) served by LiteSpeed remain automatically in sync with the active application release. (If re-creating the link: `ln -sfn /home/roznamch/rozapp/public/build /home/roznamch/public_html/build`).
-   - Upload compiled `bootstrap/ssr/` to `rozapp/bootstrap/ssr/` and `public_html/ssr/`.
+   - Upload compiled `bootstrap/ssr/` to `rozapp/bootstrap/ssr/`.
    - Upload modified application code to `rozapp/`.
+   - Ensure the web-root `.htaccess` (`public_html/.htaccess`) contains the three block rules from `public/.htaccess` lines 15-17 (`ssr`, `.release`, and `build/.vite`).
 4. **Restart Node SSR Daemon**:
    - Terminate the active process listening on port 13714.
    - Start fresh SSR worker:

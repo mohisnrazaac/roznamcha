@@ -264,9 +264,7 @@ class BlogPost extends Model
                     return $disk->url($this->og_image_path);
                 }
 
-                $relative = 'storage/'.ltrim($this->og_image_path, '/');
-
-                return url($relative);
+                return null;
             }
         );
     }

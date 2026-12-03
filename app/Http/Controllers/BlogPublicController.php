@@ -304,6 +304,12 @@ class BlogPublicController extends Controller
 
     protected function resolvedSeoTitle(BlogPost $post, string $headline): string
     {
+        foreach (config('seo_titles.overrides', []) as $prefix => $override) {
+            if (Str::startsWith((string) $post->slug, (string) $prefix)) {
+                return (string) $override;
+            }
+        }
+
         $seoTitle = $this->normalizeMetaText($post->seo_title);
 
         if ($seoTitle !== '' && ! $this->looksPlaceholderText($seoTitle)) {

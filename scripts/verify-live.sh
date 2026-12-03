@@ -12,6 +12,19 @@ count_eq(){ n=$(get "$1" | grep -oiE -- "$2" | wc -l | tr -d ' '); if [ "$n" = "
 echo "== release / cache =="
 curl -sI -A "$UA" "$BASE/about" | grep -iE '^(x-app-release|cache-control|age|cf-cache-status|x-.*cache)' || echo "INFO  no cache/release headers found"
 curl -sI -A "$UA" "$BASE/about" | grep -qi '^x-app-release' && echo "PASS  release marker present" || { echo "FAIL  no X-App-Release header"; FAIL=1; }
+entry_js=$(get / | grep -oE '/build/assets/app-[A-Za-z0-9_.-]+\.js' | head -1)
+if [ -n "$entry_js" ]; then
+  eh=$(curl -sI -L -A "$UA" "$BASE$entry_js?_v=$RANDOM")
+  ec=$(echo "$eh" | grep -i '^HTTP/' | tail -1 | awk '{print $2}' | tr -d '\r')
+  et=$(echo "$eh" | grep -i '^content-type:' | tail -1 | cut -d: -f2- | tr -d '\r' | xargs)
+  if [ "$ec" = "200" ] && ! echo "$et" | grep -qi 'text/html'; then
+    echo "PASS  Entry JS returns 200 and is not HTML ($entry_js)"
+  else
+    echo "FAIL  Entry JS $entry_js returned HTTP $ec ($et)"; FAIL=1
+  fi
+else
+  echo "FAIL  Entry JS not found in / HTML"; FAIL=1
+fi
 t1=$(curl -s -A "$UA" "$BASE/about?_v=$RANDOM" | grep -o 'name="csrf-token" content="[^"]*"')
 t2=$(curl -s -A "$UA" "$BASE/about?_v=$RANDOM" | grep -o 'name="csrf-token" content="[^"]*"')
 if [ "$t1" = "$t2" ] && [ -n "$t1" ]; then echo "FAIL  csrf token identical across fresh visitors (cached HTML)"; FAIL=1; else echo "PASS  csrf token not shared"; fi

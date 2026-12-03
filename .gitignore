@@ -53,3 +53,5 @@ scripts/deploy_helper.py
 __pycache__/
 *.pyc
 .aider*
+/public/ssr/
+/archive/

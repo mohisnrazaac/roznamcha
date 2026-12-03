@@ -272,7 +272,7 @@ class PublicPageSeoHeadTest extends TestCase
             [
                 'requestUrl' => route('public.tools.electricity-bill-estimator'),
                 'canonicalUrl' => $this->publicRouteUrl('public.tools.electricity-bill-estimator'),
-                'title' => 'Electricity Bill Calculator Pakistan 2026 - NEPRA Slab Rates | Roznamcha',
+                'title' => 'Electricity Bill Calculator Pakistan 2026 | Roznamcha',
                 'description' => 'Calculate your Pakistan electricity bill across LESCO, IESCO, MEPCO, and K-Electric using current NEPRA slab rates, 18% GST, and surcharges.',
                 'expectsPageSchema' => true,
             ],

@@ -123,6 +123,11 @@ jobs:
             **/.vite/**
           log-level: verbose
 
+      - name: Verify live assets
+        run: |
+          chmod +x scripts/verify-assets.sh
+          ./scripts/verify-assets.sh https://roznamcha.pk
+
       - name: Call post-deploy hook
         if: ${{ env.POST_DEPLOY_URL != '' }}
         env:
