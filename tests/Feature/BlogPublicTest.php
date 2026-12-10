@@ -318,6 +318,35 @@ class BlogPublicTest extends TestCase
         $this->assertStringNotContainsString('<footer', $showJsx);
     }
 
+    public function test_urdu_article_sets_rtl_flag_and_in_language_json_ld(): void
+    {
+        $urduPost = BlogPost::factory()->published()->create([
+            'slug' => 'ghar-ka-monthly-budget-test',
+            'title' => 'گھر کا ماہانہ بجٹ کیسے بنائیں',
+            'content' => '<p>یہ ایک مکمل رہنمائی ہے جس میں آپ اپنے گھر کے اخراجات کو کنٹرول کر سکتے ہیں۔</p>',
+            'content_format' => 'html',
+        ]);
+
+        $englishPost = BlogPost::factory()->published()->create([
+            'slug' => 'english-budget-test',
+            'title' => 'How to Plan Your Monthly Household Budget',
+            'content' => '<p>This is a complete guide to managing your monthly household expenses.</p>',
+            'content_format' => 'html',
+        ]);
+
+        $urduResponse = $this->get(route('public.blog.show', ['slug' => $urduPost->slug]));
+        $urduResponse->assertOk();
+        $urduPage = $urduResponse->viewData('page');
+        $this->assertTrue($urduPage['props']['post']['is_rtl'] ?? false);
+        $this->assertSame('ur', $urduPage['props']['jsonLd']['inLanguage'] ?? null);
+
+        $englishResponse = $this->get(route('public.blog.show', ['slug' => $englishPost->slug]));
+        $englishResponse->assertOk();
+        $englishPage = $englishResponse->viewData('page');
+        $this->assertFalse($englishPage['props']['post']['is_rtl'] ?? true);
+        $this->assertArrayNotHasKey('inLanguage', $englishPage['props']['jsonLd']);
+    }
+
     private function publicRouteUrl(string $routeName, array|string $parameters = []): string
     {
         return rtrim((string) config('roznamcha_seo.base_url'), '/').route($routeName, $parameters, false);

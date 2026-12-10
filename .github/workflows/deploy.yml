@@ -102,6 +102,22 @@ jobs:
             console.log('PASS: manifest.json is ' + stat.size + ' bytes and entry file exists: ' + entry.file);
           "
 
+      - name: Harden build directory (.htaccess)
+        run: |
+          cat <<'EOF' > public/build/.htaccess
+          <IfModule mod_authz_core.c>
+            <FilesMatch "^\.">
+              Require all denied
+            </FilesMatch>
+          </IfModule>
+          <IfModule !mod_authz_core.c>
+            <FilesMatch "^\.">
+              Order allow,deny
+              Deny from all
+            </FilesMatch>
+          </IfModule>
+          EOF
+
       - name: Prepare deploy bundle
         run: bash scripts/prepare-deploy.sh deploy_bundle .
 

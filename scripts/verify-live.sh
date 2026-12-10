@@ -98,8 +98,8 @@ for redir in \
   "/blog/national-savings-schemes-behbood-vs-regular-income-certificates-real-returns-against-inflation-2026:gold-investment-vs-national-savings-certificates-protecting-wealth-against-pkr-devaluation-2026"; do
   src="${redir%%:*}"
   tgt="${redir##*:}"
-  code=$(curl -sI -A "$UA" "$BASE$src?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
-  loc=$(curl -sI -A "$UA" "$BASE$src?_v=$RANDOM" | grep -i '^location:' | awk '{print $2}' | tr -d '\r')
+  code=$(curl -s -o /dev/null -I -w '%{http_code}' -A "$UA" "$BASE$src?_v=$RANDOM")
+  loc=$(curl -s -o /dev/null -I -w '%{redirect_url}' -A "$UA" "$BASE$src?_v=$RANDOM")
   if [ "$code" = "301" ] && echo "$loc" | grep -q "$tgt"; then
     echo "PASS  301 redirect [$src -> $tgt]"
   else
@@ -107,13 +107,13 @@ for redir in \
   fi
 done
 
-code_404=$(curl -sI -A "$UA" "$BASE/blog/inverter-ac-vs-non-inverter-power-consumption-practical-testing-for-pakistani-summer-loads?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
+code_404=$(curl -s -o /dev/null -I -w '%{http_code}' -A "$UA" "$BASE/blog/inverter-ac-vs-non-inverter-power-consumption-practical-testing-for-pakistani-summer-loads?_v=$RANDOM")
 [ "$code_404" = "404" ] && echo "PASS  inverter-ac article is 404" || { echo "FAIL  inverter-ac article returned $code_404 (expected 404)"; FAIL=1; }
 
-salaried_404=$(curl -sI -A "$UA" "$BASE/blog/salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
+salaried_404=$(curl -s -o /dev/null -I -w '%{http_code}' -A "$UA" "$BASE/blog/salaried-tax-slabs-fy-2025-26-and-income-tax-optimization-strategies-for-pakistani-professionals?_v=$RANDOM")
 [ "$salaried_404" = "404" ] && echo "PASS  salaried tax article is 404" || { echo "FAIL  salaried tax article returned $salaried_404 (expected 404)"; FAIL=1; }
 
-freelancer_404=$(curl -sI -A "$UA" "$BASE/blog/pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
+freelancer_404=$(curl -s -o /dev/null -I -w '%{http_code}' -A "$UA" "$BASE/blog/pakistani-freelancer-tax-slabs-pseb-registration-and-foreign-remittance-withholding-guide-2026?_v=$RANDOM")
 [ "$freelancer_404" = "404" ] && echo "PASS  freelancer tax article is 404" || { echo "FAIL  freelancer tax article returned $freelancer_404 (expected 404)"; FAIL=1; }
 
 present /blog/how-chatgpt-and-gemini-became-part-of-everyday-life-2026 'meta name="robots" content="noindex,follow"' "chatgpt article is noindex"
@@ -184,7 +184,7 @@ if [[ "$node_verify" == FAIL* ]] || [ -z "$node_verify" ]; then
 else
   IFS=',' read -ra ADDR <<< "$node_verify"
   for f in "${ADDR[@]}"; do
-    code=$(curl -sI -A "$UA" "$BASE/build/$f?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
+    code=$(curl -s -o /dev/null -I -w '%{http_code}' -A "$UA" "$BASE/build/$f?_v=$RANDOM")
     if [ "$code" = "200" ]; then
       echo "PASS  manifest asset /build/$f returns 200"
     else
@@ -194,7 +194,7 @@ else
 fi
 
 for blocked in "/ssr/ssr.js" "/.release" "/build/.vite/manifest.json"; do
-  b_code=$(curl -sI -A "$UA" "$BASE$blocked?_v=$RANDOM" | grep -i '^HTTP/' | awk '{print $2}')
+  b_code=$(curl -s -o /dev/null -I -w '%{http_code}' -A "$UA" "$BASE$blocked?_v=$RANDOM")
   if [ "$b_code" = "403" ]; then
     echo "PASS  $blocked is 403 Forbidden"
   else

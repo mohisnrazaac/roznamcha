@@ -61,9 +61,19 @@ export default function BlogShow(props) {
                                 </span>
                             ))}
                         </div>
-                        <h1 className="max-w-3xl text-3xl font-bold leading-tight text-[#001a4a] sm:text-4xl">{post?.title}</h1>
+                        <h1
+                            className="max-w-3xl text-3xl font-bold leading-tight text-[#001a4a] sm:text-4xl"
+                            {...(post?.is_rtl ? { lang: 'ur', dir: 'rtl' } : {})}
+                        >
+                            {post?.title}
+                        </h1>
                         {post?.excerpt ? (
-                            <p className="max-w-3xl text-base leading-7 text-slate-700">{post.excerpt}</p>
+                            <p
+                                className="max-w-3xl text-base leading-7 text-slate-700"
+                                {...(post?.is_rtl ? { lang: 'ur', dir: 'rtl' } : {})}
+                            >
+                                {post.excerpt}
+                            </p>
                         ) : null}
 
                         <div className="flex flex-wrap gap-3">
@@ -106,6 +116,7 @@ export default function BlogShow(props) {
                 </aside>
 
                 <section
+                    {...(post?.is_rtl ? { lang: 'ur', dir: 'rtl' } : {})}
                     className="post-content rounded-[2rem] border border-slate-200 bg-white p-6 text-[1.05rem] leading-8 text-slate-800 shadow-sm lg:p-8 [&_a]:font-medium [&_a]:text-[#001a4a] [&_a]:underline-offset-2 [&_a:hover]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-[#8c5a00]/35 [&_blockquote]:bg-amber-50/70 [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:italic [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_h1]:hidden [&_h2]:mt-10 [&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:leading-tight [&_h2]:text-[#001a4a] [&_h3]:mt-8 [&_h3]:text-2xl [&_h3]:font-semibold [&_h3]:leading-tight [&_h3]:text-[#001a4a] [&_h4]:mt-6 [&_h4]:text-xl [&_h4]:font-semibold [&_h4]:text-[#001a4a] [&_hr]:my-8 [&_hr]:border-slate-200 [&_img]:my-8 [&_img]:w-full [&_img]:rounded-2xl [&_img]:border [&_img]:border-slate-200 [&_li]:marker:text-[#001a4a] [&_ol]:my-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_p]:my-5 [&_strong]:font-semibold [&_strong]:text-[#001a4a] [&_table]:my-8 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-slate-200 [&_td]:px-3 [&_td]:py-2 [&_th]:bg-slate-100 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-[#001a4a] [&_ul]:my-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6"
                     dangerouslySetInnerHTML={{ __html: post?.content ?? '' }}
                 />

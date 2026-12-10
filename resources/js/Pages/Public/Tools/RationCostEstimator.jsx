@@ -226,7 +226,7 @@ export default function RationCostEstimator({
             </section>
 
             <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-                <section className="bg-white border border-slate-200 rounded-2xl p-6 space-y-6 shadow-sm">
+                <section id="calculator" className="scroll-mt-24 bg-white border border-slate-200 rounded-2xl p-6 space-y-6 shadow-sm">
                     <div className="flex items-start justify-between gap-4">
                         <div>
                             <h2 className="text-lg font-semibold text-[#001a4a]">Build your monthly staple basket</h2>

@@ -182,6 +182,11 @@ class BlogPublicController extends Controller
             $renderedContent = preg_replace('/<\/h1>/i', '</h2>', $renderedContent);
         }
 
+        $isUrdu = $this->isMostlyArabicScript((string) $post->title, $renderedContent);
+        if ($isUrdu) {
+            $jsonLd['inLanguage'] = 'ur';
+        }
+
         $postPayload = [
             'id' => $post->id,
             'title' => $post->title,
@@ -207,6 +212,7 @@ class BlogPublicController extends Controller
                 'bio' => 'Founder & Software Architect of Roznamcha.pk. With 16+ years of software architecture experience, he builds practical tools and guides for Pakistani households.',
             ],
             'reviewed_date' => $reviewedDateStr,
+            'is_rtl' => $isUrdu,
         ];
 
         Log::channel('blog_pages')->info('Blog page rendered', $this->blogLogContext($request, [
@@ -224,6 +230,23 @@ class BlogPublicController extends Controller
             'seo' => $seo,
             'jsonLd' => $jsonLd,
         ]);
+    }
+
+    protected function isMostlyArabicScript(string $title, ?string $html): bool
+    {
+        $text = trim($title.' '.strip_tags($html ?? ''));
+        if ($text === '') {
+            return false;
+        }
+
+        $totalLetters = preg_match_all('/\p{L}/u', $text);
+        if (! $totalLetters) {
+            return false;
+        }
+
+        $arabicLetters = preg_match_all('/\p{Arabic}/u', $text);
+
+        return ($arabicLetters / $totalLetters) > 0.5;
     }
 
     protected function baseQuery()

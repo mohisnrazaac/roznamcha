@@ -226,7 +226,7 @@ export default function SolarRoiCalculator({
                 {/* ────────────────────────────────────────────────────────── */}
                 {/* 1. TOP INPUT CARD: Sizing Bridge & Presets */}
                 {/* ────────────────────────────────────────────────────────── */}
-                <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+                <div id="calculator" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
                         <div>
                             <h2 className="text-lg font-bold text-[#001a4a]">

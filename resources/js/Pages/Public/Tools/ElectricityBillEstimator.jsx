@@ -203,8 +203,9 @@ export default function ElectricityBillEstimator({
 
             <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
                 <form
+                    id="calculator"
                     onSubmit={handleSubmit}
-                    className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5"
+                    className="scroll-mt-24 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5"
                 >
                     <div className="flex items-center justify-between gap-3">
                         <div>
