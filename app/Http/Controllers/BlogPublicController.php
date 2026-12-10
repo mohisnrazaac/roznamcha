@@ -135,7 +135,7 @@ class BlogPublicController extends Controller
             'url' => $post->canonical_url ?: $canonicalUrl,
             'canonical' => $post->canonical_url ?: $canonicalUrl,
             'keywords' => $post->seo_keywords,
-            'image' => $post->og_image_url,
+            'image' => $post->og_image_url ?: url('/icons/appicon.png'),
             'type' => 'article',
             'robots' => BlogPost::shouldNoindexPublicSlug($post->slug) ? 'noindex,follow' : 'index,follow',
             'datePublished' => optional($post->published_at)->toIso8601String(),

@@ -36,6 +36,45 @@ check_once() {
   fi
   echo "INFO  manifest entry: $manifest_entry"
 
+  # HEAD every file listed in /build/manifest.json (parallel 10)
+  local manifest_files
+  manifest_files=$(echo "$manifest_json" | node -e "
+    let d = '';
+    process.stdin.on('data', c => d += c);
+    process.stdin.on('end', () => {
+      try {
+        const m = JSON.parse(d);
+        const s = new Set();
+        for (const v of Object.values(m)) {
+          if (v && v.file) s.add(v.file);
+          if (v && Array.isArray(v.css)) v.css.forEach(c => s.add(c));
+        }
+        for (const f of s) console.log('/build/' + f);
+      } catch {}
+    });
+  ")
+
+  if [ -n "$manifest_files" ]; then
+    local mf_fail=0
+    local mf_results
+    mf_results=$(echo "$manifest_files" | xargs -P 10 -I {} bash -c '
+      BASE="$1"; UA="$2"; asset="$3"
+      headers=$(curl -sI -L -A "$UA" -H "Cache-Control: no-cache" "$BASE$asset?_v=$RANDOM$RANDOM")
+      code=$(echo "$headers" | grep -i "^HTTP/" | tail -1 | awk "{print \$2}" | tr -d "\r")
+      ctype=$(echo "$headers" | grep -i "^content-type:" | tail -1 | cut -d: -f2- | tr -d "\r" | xargs)
+      if [ "$code" != "200" ] || echo "$ctype" | grep -qi "text/html"; then
+        echo "FAIL  $asset -> HTTP $code ($ctype) [manifest]"
+      fi
+    ' _ "$BASE" "$UA" "{}")
+    if [ -n "$mf_results" ]; then
+      echo "$mf_results"
+      offending+=("manifest files failed (see above)")
+      failed=1
+    else
+      echo "PASS  all manifest files ($(echo "$manifest_files" | wc -l | xargs)) -> HTTP 200"
+    fi
+  fi
+
   for p in "${PAGES[@]}"; do
     local html
     html=$(curl -sL -A "$UA" -H 'Cache-Control: no-cache' "$BASE$p?_v=$RANDOM$RANDOM")

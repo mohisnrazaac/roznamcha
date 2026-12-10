@@ -123,10 +123,22 @@ jobs:
             **/.vite/**
           log-level: verbose
 
-      - name: Verify live assets
-        run: |
-          chmod +x scripts/verify-assets.sh
-          ./scripts/verify-assets.sh https://roznamcha.pk
+      - name: FTP deploy (public_html/build)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER || secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER || secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASS || secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ./public_html/build/
+          local-dir: ./deploy_bundle/public/build/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.vite
+            **/.vite/**
+          log-level: verbose
 
       - name: Call post-deploy hook
         if: ${{ env.POST_DEPLOY_URL != '' }}
@@ -143,6 +155,11 @@ jobs:
             -H "Authorization: Bearer $POST_DEPLOY_TOKEN" \
             -H "Content-Type: application/json" \
             -d "{\"run_migrations\": $SHOULD_RUN_MIGRATIONS}"
+
+      - name: Verify live assets
+        run: |
+          chmod +x scripts/verify-assets.sh
+          ./scripts/verify-assets.sh https://roznamcha.pk
 
       - name: Verify live deployment
         run: |

@@ -38,14 +38,14 @@ export default function SeoHead({
             <meta property="og:description" content={description} head-key="og:description" />
             <meta property="og:type" content={type} head-key="og:type" />
             <meta property="og:url" content={url} head-key="og:url" />
-            <meta property="og:image" content={image} head-key="og:image" />
+            <meta property="og:image" content={image || DEFAULT_OG_IMAGE} head-key="og:image" />
             <meta property="og:site_name" content="Roznamcha" head-key="og:site_name" />
             <meta property="og:locale" content={locale} head-key="og:locale" />
 
             <meta name="twitter:card" content={twitterCard} head-key="twitter:card" />
             <meta name="twitter:title" content={title} head-key="twitter:title" />
             <meta name="twitter:description" content={description} head-key="twitter:description" />
-            <meta name="twitter:image" content={image} head-key="twitter:image" />
+            <meta name="twitter:image" content={image || DEFAULT_OG_IMAGE} head-key="twitter:image" />
 
             {jsonLd && (
                 <script

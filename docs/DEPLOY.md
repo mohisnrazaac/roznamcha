@@ -180,3 +180,9 @@ If any check line starts with `FAIL` (or the script exits with non-zero status),
 7. **Policy Pages (F9/F11)**: Verifies that `/privacy-policy` contains required disclosure terms (e.g. `last updated`, Google partner-sites policy link, and `aboutads.info` opt-out link) and that `/cookie-policy` has a self-referencing canonical tag.
 8. **Sitemap Integrity (F12/F16)**: Verifies that `/sitemap.xml` contains no empty categories and that `<lastmod>` timestamps are distributed rather than clustered onto a single uniform value.
 9. **AdSense Compliance (F13)**: Verifies that non-content utility routes (`/features`, `/templates`, `/kharcha-map`, `/ration-brain`, `/survival-report`) do not render ad containers (`>Advertisement<`).
+
+## Confirmed Server Directory Mapping (Verified 10 Dec 2026)
+
+- **Laravel application root (`rozapp/`)**: `FTP_REMOTE_DIR` (`rozapp/`). `public_html/index.php` boots Laravel from `rozapp/`, so PHP reads `rozapp/public/build/manifest.json`.
+- **Apache document root (`public_html/`)**: Serves `/build/` directly from `public_html/build/` (a separate directory, not a symlink to `rozapp/public/build`).
+- **CI deployment**: `.github/workflows/deploy.yml` runs two `FTP-Deploy-Action` steps: first `./deploy_bundle/` -> `rozapp/`, then `./deploy_bundle/public/build/` -> `./public_html/build/` (excluding `**/.vite/**`), followed by `Call post-deploy hook` and `Verify live assets`.

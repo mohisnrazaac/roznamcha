@@ -200,7 +200,7 @@ export const seoContent = {
         schemaName: 'Monthly Expense Tracker Pakistan',
     },
     monthlyHouseholdBudgetCalculator: {
-        title: 'Monthly Household Budget Calculator Pakistan 2026 | Roznamcha',
+        title: 'Household Budget Calculator Pakistan 2026 | Roznamcha',
         description:
             'Calculate your Ghar Ka Budget PKR in Pakistan by tracking rent, ration, school fees, transport, and utilities to optimize savings and beat inflation.',
         path: '/tools/monthly-household-budget-calculator',

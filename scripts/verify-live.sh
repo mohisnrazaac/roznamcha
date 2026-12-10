@@ -75,6 +75,8 @@ top=$(echo "$sm" | grep -o '<lastmod>[^<]*' | sort | uniq -c | sort -rn | head -
 
 echo "== F13 ads off on non-content pages =="
 for p in /features /templates /kharcha-map /ration-brain /survival-report; do absent "$p" '>Advertisement<' "no ad label"; done
+absent /blog/ghar-ka-monthly-budget 'content="null"' "no null meta content"
+absent / 'content="null"' "no null meta content on home"
 
 echo "== Phase 1 unverifiable claims absent =="
 TRUST_PAGES="/ /about /blog/ghar-ka-monthly-budget /blog/best-monthly-budget-50000-salary-pakistan-2026 /blog/pakistan-electricity-tariff-increases-and-household-budgeting-defense-2026 /tools/electricity-bill-estimator /tools/monthly-household-budget-calculator /tools/ration-cost-estimator /tools/school-fees-planner /tools/solar-net-metering-roi-calculator"

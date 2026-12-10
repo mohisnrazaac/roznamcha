@@ -161,7 +161,7 @@ trait BuildsPublicSeo
                 'schemaName' => 'Electricity Bill Calculator Pakistan 2026',
             ],
             'solarRoiCalculator' => [
-                'title' => 'Solar Net Metering & ROI Calculator Pakistan 2026 | Roznamcha',
+                'title' => 'Solar Net Metering & ROI Calculator Pakistan | Roznamcha',
                 'description' => 'Calculate turnkey solar payback, NEPRA buyback earnings, and battery TCO (Tubular vs LiFePO4) under current Pakistan DISCO tariffs.',
                 'url' => $this->publicUrlGenerator()->routeUrl('public.tools.solar-net-metering-roi-calculator'),
                 'canonical' => $this->publicUrlGenerator()->routeUrl('public.tools.solar-net-metering-roi-calculator'),
@@ -191,7 +191,7 @@ trait BuildsPublicSeo
                 'schemaName' => 'Monthly Expense Tracker Pakistan',
             ],
             'monthlyHouseholdBudgetCalculator' => [
-                'title' => 'Monthly Household Budget Calculator Pakistan 2026 | Roznamcha',
+                'title' => 'Household Budget Calculator Pakistan 2026 | Roznamcha',
                 'description' => 'Calculate your Ghar Ka Budget PKR in Pakistan by tracking rent, ration, school fees, transport, and utilities to optimize savings and beat inflation.',
                 'url' => $this->publicUrlGenerator()->routeUrl('public.tools.monthly-household-budget-calculator'),
                 'canonical' => $this->publicUrlGenerator()->routeUrl('public.tools.monthly-household-budget-calculator'),

@@ -25,5 +25,5 @@ SELECT id, slug, title
 FROM blog_posts
 WHERE slug = 'pakistan-inflation-9-2-percent-july-2026-household-budget';
 
--- If both checks are as expected: COMMIT;  otherwise: ROLLBACK;
+-- Review the SELECT results above; run ROLLBACK; if unexpected.
 COMMIT;
