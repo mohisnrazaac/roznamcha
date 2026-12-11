@@ -118,6 +118,14 @@ jobs:
           </IfModule>
           EOF
 
+      - name: Guard against stray PHP files in public/
+        run: |
+          stray=$(find public -maxdepth 1 -name '*.php' ! -name 'index.php')
+          if [ -n "$stray" ]; then
+            echo "FAIL: Stray PHP files found in public/: $stray"
+            exit 1
+          fi
+
       - name: Prepare deploy bundle
         run: bash scripts/prepare-deploy.sh deploy_bundle .
 

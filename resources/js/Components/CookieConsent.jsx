@@ -42,7 +42,7 @@ export default function CookieConsent() {
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="text-sm text-white/90 text-center md:text-left">
                     Roznamcha uses essential cookies to keep the site working. Optional Google advertising and analytics only load after you allow them.
-                    If you stay with essential-only settings, we keep ads and non-essential measurement turned off on this device. Read our{' '}
+                    Until you choose, Google ads may load in a limited, non-personalised mode without advertising cookies, and analytics measurement stays off. Read our{' '}
                     <a href="/cookie-policy" className="underline text-yellow-300 hover:text-yellow-200">
                         Cookie Policy
                     </a>{' '}

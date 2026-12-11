@@ -216,4 +216,12 @@ else
   echo "FAIL  /methodology has $meth_official_count official outbound links (expected >= 5)"; FAIL=1
 fi
 
+# SSR check: server HTML of tool page must contain id="calculator"
+ssr_tool_html=$(curl -sL -A "$UA" "$BASE/tools/electricity-bill-estimator?_v=$RANDOM")
+if echo "$ssr_tool_html" | grep -q 'id="calculator"'; then
+  echo "PASS  /tools/electricity-bill-estimator server HTML contains id=\"calculator\""
+else
+  echo "FAIL  /tools/electricity-bill-estimator server HTML missing id=\"calculator\" (stale SSR?)"; FAIL=1
+fi
+
 echo; [ $FAIL -eq 0 ] && echo "ALL CHECKS PASSED" || echo "SOME CHECKS FAILED"; exit $FAIL
