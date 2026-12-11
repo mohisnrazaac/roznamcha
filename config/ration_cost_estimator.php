@@ -4,6 +4,7 @@ return [
     'currency' => 'PKR',
     'currency_symbol' => 'Rs',
     'default_household_size' => 4,
+    'as_of' => 'November 2026',
 
     // Future price automation can replace these base prices with live market data
     // from a dedicated pricing table or an external API.

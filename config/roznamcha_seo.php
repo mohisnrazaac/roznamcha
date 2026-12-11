@@ -20,7 +20,6 @@ return [
         'noindex_page_types' => ['petrol', 'electricity', 'ration'],
         'noindex_template_slugs' => [
             'student-budget',
-            '50k-salary-survival-guide',
             '100k-family-budget',
             'joint-family-budget',
         ],

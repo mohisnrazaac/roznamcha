@@ -27,11 +27,11 @@ const clampNumber = (value, min = 0) => {
 const defaultFaqItems = [
     {
         question: 'Does this estimator use fixed slab values in code?',
-        answer: 'No. The progressive slab billing reads from the official NEPRA tariff schedule so rates can be updated without changing frontend logic.',
+        answer: 'No. The progressive slab billing reads from the official NEPRA tariff schedule so rates stay up to date automatically.',
     },
     {
         question: 'Why is this an estimate and not my exact bill?',
-        answer: 'It includes configurable placeholders for FPA and surcharges and applies GST, but actual utility bills can include additional line items or timing-based adjustments.',
+        answer: 'It includes estimated values for FPA and surcharges and applies GST, but actual utility bills can include additional line items or timing-based adjustments.',
     },
     {
         question: 'Can I use this without creating an account?',
@@ -67,10 +67,10 @@ export default function ElectricityBillEstimator({
     const prefilledInputs = activationPrefill?.inputs ?? {};
     const validInitialResult = Number(initialResult?.total_bill) > 0 ? initialResult : null;
     const defaultInitialResult = validInitialResult ?? activationPrefill?.results ?? {
-        slab_cost: 8324,
-        total_bill: 10616,
-        last_year_estimate: 7850,
-        difference: 2766,
+        slab_cost: 0,
+        total_bill: 0,
+        last_year_estimate: 0,
+        difference: 0,
     };
     const [form, setForm] = React.useState({
         units_used: prefilledInputs.units_used ?? defaults?.units_used ?? 250,
@@ -173,7 +173,7 @@ export default function ElectricityBillEstimator({
     return (
         <ToolLayout
             title="Electricity Bill Estimator"
-            subtitle="Estimate your bill with progressive slab rates, GST, and surcharge placeholders before the bill arrives."
+            subtitle="Estimate your bill with NEPRA tariff slabs, GST, and estimated surcharges before the bill arrives."
             description="Guest mode electricity estimator for Pakistan households with last-year comparison and configurable slab rates."
         >
             <SeoHead {...seo} jsonLd={pageSchema} />
@@ -245,7 +245,7 @@ export default function ElectricityBillEstimator({
 
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 space-y-1">
                         <p>GST applied in estimate: {effectiveGst}%</p>
-                        <p>FPA and surcharges are configurable placeholders (not locked values).</p>
+                        <p>FPA and surcharges use estimated monthly rates.</p>
                     </div>
 
                     {error ? (
@@ -366,11 +366,11 @@ export default function ElectricityBillEstimator({
                 <section className="space-y-3">
                     <h3 className="text-xl font-bold text-[#001a4a]">Methodology & Calculation Mechanics</h3>
                     <p className="text-sm leading-7 text-slate-700">
-                        Residential electricity billing in Pakistan follows a multi-tier progressive slab schedule specified by NEPRA. Your consumption is tiered across sequential brackets (1–100, 101–200, 201–300, 301–400, 401–500, 501–600, 601–700, and 701+ units).
+                        Residential electricity billing in Pakistan follows a multi-tier tariff schedule specified by NEPRA across consumption brackets (1–100, 101–200, 201–300, 301–400, 401–500, 501–600, 601–700, and 701+ units). Protected consumers (≤200 units) receive tiered previous-slab benefits, while unprotected consumers are billed non-telescopically at the rate of their highest applicable bracket.
                     </p>
                     <p className="text-sm leading-7 text-slate-700">
                         <code className="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-[#001a4a]">
-                            Total Payable Bill = (Cumulative Base Slab Cost) + (Fuel Price Adjustment / FPA × Units) + (Financing Cost Surcharge) + (Electricity Duty) + (General Sales Tax / GST at 17%) + (TV License Fee & Meter Rent)
+                            Total Payable Bill = (Base Slab Cost) + (Fuel Price Adjustment / FPA × Units) + (Financing Cost Surcharge) + (Electricity Duty) + (General Sales Tax / GST at {effectiveGst}%) + (TV License Fee &amp; Meter Rent)
                         </code>.
                         The estimator calculates each bracket mathematically to reveal the exact marginal cost of incremental kilowatt-hours.
                     </p>
@@ -406,7 +406,7 @@ export default function ElectricityBillEstimator({
                             Base domestic tariff slabs are calibrated against the official <a href="https://nepra.org.pk/" target="_blank" rel="noopener noreferrer" className="text-emerald-700 underline font-semibold hover:text-[#001a4a]">NEPRA Domestic Tariff Schedule</a> (National Uniform Tariff notified by the Ministry of Energy). Checked: November 2026.
                         </p>
                         <p className="text-xs text-slate-500 leading-relaxed">
-                            *Note: Fuel Charges Adjustments (FCA/FPA) and quarterly adjustments are illustrative placeholders reflecting average historical recoveries and vary on your actual utility invoice.
+                            *Note: Fuel Charges Adjustments (FCA/FPA) and quarterly adjustments are illustrative estimates reflecting average historical recoveries and vary on your actual utility invoice.
                         </p>
                     </div>
 

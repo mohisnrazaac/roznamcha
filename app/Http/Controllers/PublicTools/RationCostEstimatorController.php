@@ -31,7 +31,7 @@ class RationCostEstimatorController extends Controller
         $faqItems = [
             [
                 'question' => 'How does this tool estimate grocery costs?',
-                'answer' => 'The tool multiplies the quantities you input for staples (atta, rice, oil, sugar, daal) by the baseline retail prices configured in the database, allowing you to establish a basic food cost benchmark before you shop.',
+                'answer' => 'The tool multiplies the quantities you input for staples (atta, rice, oil, sugar, daal) by the standard baseline retail prices, allowing you to establish a basic food cost benchmark before you shop.',
             ],
             [
                 'question' => 'Why are fresh vegetables, meat, and milk missing from the list?',
@@ -56,6 +56,7 @@ class RationCostEstimatorController extends Controller
         return Inertia::render('Public/Tools/RationCostEstimator', [
             'currency' => $config['currency'] ?? 'PKR',
             'currencySymbol' => $config['currency_symbol'] ?? 'Rs',
+            'asOf' => $config['as_of'] ?? 'November 2026',
             'defaultHouseholdSize' => $defaultHouseholdSize,
             'items' => $config['items'] ?? [],
             'relatedLinks' => $relatedLinks,
