@@ -39,7 +39,8 @@ class AdsenseSearchSurfaceCleanupTest extends TestCase
         }
 
         $response->assertSee($this->publicUrl('/blog/published-approval-check'), false);
-        $this->assertSame(count($this->coreUrls()) + 1, substr_count($response->getContent(), '<url>'));
+        $response->assertSee($this->publicUrl('/templates/50k-salary-survival-guide'), false);
+        $this->assertSame(count($this->coreUrls()) + 2, substr_count($response->getContent(), '<url>'));
     }
 
     public function test_template_sitemap_keeps_index_page_but_excludes_template_details(): void
@@ -58,7 +59,6 @@ class AdsenseSearchSurfaceCleanupTest extends TestCase
     {
         $excludedPages = [
             '/templates/student-budget',
-            '/templates/50k-salary-survival-guide',
             '/templates/100k-family-budget',
             '/templates/joint-family-budget',
             '/petrol-price-karachi-today',
@@ -121,7 +121,6 @@ class AdsenseSearchSurfaceCleanupTest extends TestCase
     {
         return [
             $this->publicUrl('/templates/student-budget'),
-            $this->publicUrl('/templates/50k-salary-survival-guide'),
             $this->publicUrl('/templates/100k-family-budget'),
             $this->publicUrl('/templates/joint-family-budget'),
         ];

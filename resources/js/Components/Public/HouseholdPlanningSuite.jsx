@@ -12,7 +12,7 @@ const suiteTools = [
     {
         title: 'Monthly Ration Cost Calculator',
         href: '/tools/ration-cost-estimator',
-        desc: 'Live Mandi rates for atta, ghee, rice & sugar',
+        desc: 'Baseline retail rates for atta, ghee, rice & sugar',
         icon: '🛒',
         badge: 'PBS Aligned',
     },

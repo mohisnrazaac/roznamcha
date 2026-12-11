@@ -28,7 +28,7 @@ class ElectricityBillEstimatorController extends Controller
             ],
             [
                 'question' => 'Does this estimator use fixed slab values in code?',
-                'answer' => 'No. The progressive slab billing reads from the official NEPRA tariff schedule so rates can be updated without changing frontend logic.',
+                'answer' => 'No. The progressive slab billing reads from the official NEPRA tariff schedule so rates stay up to date automatically.',
             ],
             [
                 'question' => 'Why is this an estimate and not my exact bill?',

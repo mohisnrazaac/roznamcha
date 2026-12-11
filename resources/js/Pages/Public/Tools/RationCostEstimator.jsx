@@ -89,7 +89,7 @@ const exampleScenarios = [
 const defaultFaqItems = [
     {
         question: 'How does this tool estimate grocery costs?',
-        answer: 'The tool multiplies the quantities you input for staples (atta, rice, oil, sugar, daal) by the baseline retail prices configured in the database, allowing you to establish a basic food cost benchmark before you shop.',
+        answer: 'The tool multiplies the quantities you input for staples (atta, rice, oil, sugar, daal) by the standard baseline retail prices, allowing you to establish a basic food cost benchmark before you shop.',
     },
     {
         question: 'Why are fresh vegetables, meat, and milk missing from the list?',
@@ -108,6 +108,7 @@ const defaultFaqItems = [
 export default function RationCostEstimator({
     currency,
     currencySymbol,
+    asOf = 'November 2026',
     defaultHouseholdSize,
     items,
     relatedLinks,
@@ -174,7 +175,7 @@ export default function RationCostEstimator({
         <ToolLayout
             title="Ration Cost Estimator"
             subtitle="Estimate a realistic staple ration budget for your household before the next grocery run or monthly budget reset."
-            description="This guest-mode tool gives Pakistani families a quick planning benchmark using configurable base prices for atta, rice, oil, sugar, and daal."
+            description="This guest-mode tool gives Pakistani families a quick planning benchmark using standard baseline prices for atta, rice, oil, sugar, and daal."
         >
             <SeoHead {...seo} jsonLd={pageSchema} />
 
@@ -188,14 +189,14 @@ export default function RationCostEstimator({
                     Grocery budgeting in Pakistan is highly challenging due to volatile, fluctuating prices of essential commodities like cooking oil, sugar, and flour. A static checklist doesn't help when retail karyana shop prices shift weekly.
                 </p>
                 <p className="text-sm leading-6 text-slate-700">
-                    This tool matches local market data with your household size, allowing you to establish a realistic monthly planning margin. By calculating your base requirements before you shop, you avoid reactive purchases and protect your family budget from sudden price hikes.
+                    This tool multiplies your chosen monthly staple quantities by standard baseline retail prices, allowing you to establish a realistic monthly planning margin. By calculating your base requirements before you shop, you avoid reactive purchases and protect your family budget from sudden price hikes.
                 </p>
                 <div className="border-t border-slate-100 pt-4">
                     <h3 className="text-base font-semibold text-[#001a4a] mb-2">How to Use the Ration Cost Estimator</h3>
                     <ol className="list-decimal pl-5 text-sm text-slate-600 space-y-1">
                         <li><strong>Select Your Household Size:</strong> The estimator uses average consumption baselines for Pakistani families to calculate daily and weekly quantities for staples.</li>
                         <li><strong>Adjust Unit Prices:</strong> We pre-fill average wholesale/retail rates, but you can override them with the exact prices from your neighborhood market.</li>
-                        <li><strong>Review the Total Ration Cost:</strong> See an itemized breakdown of flour (atta), pulses (daal), cooking oil (ghee), and tea (chai) to identify the highest cost drivers.</li>
+                        <li><strong>Review the Total Ration Cost:</strong> See an itemized breakdown of flour (atta), rice, cooking oil, sugar, and pulses (daal) to identify the highest cost drivers.</li>
                         <li><strong>Export to Your Ledger:</strong> Save these values directly to your Roznamcha workspace to automatically monitor actual grocery spending against your estimate.</li>
                     </ol>
                 </div>
@@ -454,74 +455,42 @@ export default function RationCostEstimator({
                     </span>
                 </div>
 
-                <div className="mt-4 overflow-x-auto">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                        Prices as of {asOf}
+                    </span>
+                </div>
+                <div className="mt-3 overflow-x-auto">
                     <table className="w-full text-left text-sm text-slate-600">
                         <thead className="bg-slate-50 text-xs uppercase font-semibold text-slate-700">
                             <tr>
                                 <th className="px-4 py-3 rounded-l-lg">Staple Commodity</th>
-                                <th className="px-4 py-3">Unit / Pack</th>
-                                <th className="px-4 py-3">Wholesale Mandi (PKR)</th>
-                                <th className="px-4 py-3">Retail Kiryana (PKR)</th>
-                                <th className="px-4 py-3 rounded-r-lg">PBS SPI Baseline</th>
+                                <th className="px-4 py-3">Unit</th>
+                                <th className="px-4 py-3">Baseline Rate ({currency})</th>
+                                <th className="px-4 py-3">Default Monthly Qty</th>
+                                <th className="px-4 py-3 rounded-r-lg">Default Monthly Cost ({currency})</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
-                            <tr>
-                                <td className="px-4 py-3 font-semibold text-slate-900">Wheat Flour (Atta)</td>
-                                <td className="px-4 py-3">20 kg Bag</td>
-                                <td className="px-4 py-3 text-emerald-700 font-semibold">Rs 2,650 – 2,750</td>
-                                <td className="px-4 py-3">Rs 2,900 – 3,000</td>
-                                <td className="px-4 py-3 text-xs text-slate-500">Rs 145/kg national average</td>
-                            </tr>
-                            <tr>
-                                <td className="px-4 py-3 font-semibold text-slate-900">Banaspati Ghee / Cooking Oil</td>
-                                <td className="px-4 py-3">5 Litre Tin / Pouch</td>
-                                <td className="px-4 py-3 text-emerald-700 font-semibold">Rs 2,700 – 2,850</td>
-                                <td className="px-4 py-3">Rs 3,050 – 3,150</td>
-                                <td className="px-4 py-3 text-xs text-slate-500">Rs 610/litre tier-2 loose/brand</td>
-                            </tr>
-                            <tr>
-                                <td className="px-4 py-3 font-semibold text-slate-900">White Refined Sugar (Cheeni)</td>
-                                <td className="px-4 py-3">1 kg</td>
-                                <td className="px-4 py-3 text-emerald-700 font-semibold">Rs 138 – 142</td>
-                                <td className="px-4 py-3">Rs 148 – 155</td>
-                                <td className="px-4 py-3 text-xs text-slate-500">Ex-mill Rs 135/kg baseline</td>
-                            </tr>
-                            <tr>
-                                <td className="px-4 py-3 font-semibold text-slate-900">Basmati Rice (Kainat / Sela)</td>
-                                <td className="px-4 py-3">1 kg</td>
-                                <td className="px-4 py-3 text-emerald-700 font-semibold">Rs 280 – 310</td>
-                                <td className="px-4 py-3">Rs 330 – 360</td>
-                                <td className="px-4 py-3 text-xs text-slate-500">Broken basmati from Rs 220/kg</td>
-                            </tr>
-                            <tr>
-                                <td className="px-4 py-3 font-semibold text-slate-900">Daal Chana (Gram Pulse)</td>
-                                <td className="px-4 py-3">1 kg</td>
-                                <td className="px-4 py-3 text-emerald-700 font-semibold">Rs 260 – 275</td>
-                                <td className="px-4 py-3">Rs 290 – 310</td>
-                                <td className="px-4 py-3 text-xs text-slate-500">PBS sensitive price indicator</td>
-                            </tr>
-                            <tr>
-                                <td className="px-4 py-3 font-semibold text-slate-900">Daal Masoor (Red Lentils)</td>
-                                <td className="px-4 py-3">1 kg</td>
-                                <td className="px-4 py-3 text-emerald-700 font-semibold">Rs 230 – 245</td>
-                                <td className="px-4 py-3">Rs 260 – 275</td>
-                                <td className="px-4 py-3 text-xs text-slate-500">Import parity wholesale index</td>
-                            </tr>
-                            <tr>
-                                <td className="px-4 py-3 font-semibold text-slate-900">Black Tea (Danedar)</td>
-                                <td className="px-4 py-3">900g Family Pack</td>
-                                <td className="px-4 py-3 text-emerald-700 font-semibold">Rs 1,550 – 1,650</td>
-                                <td className="px-4 py-3">Rs 1,750 – 1,850</td>
-                                <td className="px-4 py-3 text-xs text-slate-500">Imported blend retail price</td>
-                            </tr>
-                            <tr>
-                                <td className="px-4 py-3 font-semibold text-slate-900">Fresh Milk (Khula Doodh)</td>
-                                <td className="px-4 py-3">1 Litre</td>
-                                <td className="px-4 py-3 text-emerald-700 font-semibold">Rs 190 – 200</td>
-                                <td className="px-4 py-3">Rs 210 – 230</td>
-                                <td className="px-4 py-3 text-xs text-slate-500">City dairy association rate</td>
-                            </tr>
+                            {lineItems.map((item) => {
+                                const qty = Number(item.default_quantity ?? 0);
+                                const price = Number(item.price ?? 0);
+                                return (
+                                    <tr key={item.key}>
+                                        <td className="px-4 py-3 font-semibold text-slate-900">{item.label}</td>
+                                        <td className="px-4 py-3">{item.unit}</td>
+                                        <td className="px-4 py-3 text-emerald-700 font-semibold">
+                                            {currencySymbol} {price.toLocaleString()} / {item.unit}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            {qty} {item.unit}
+                                        </td>
+                                        <td className="px-4 py-3 font-semibold text-slate-900">
+                                            {currencySymbol} {(qty * price).toLocaleString()}
+                                        </td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 </div>

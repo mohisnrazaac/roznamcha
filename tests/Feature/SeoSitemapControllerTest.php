@@ -73,7 +73,6 @@ class SeoSitemapControllerTest extends TestCase
             '/templates/student-budget',
             '/templates/100k-family-budget',
             '/templates/joint-family-budget',
-            '/templates/50k-salary-survival-guide',
             '/petrol-price-karachi-today',
             '/electricity-bill-calculator-lesco',
             '/ration-cost-for-4-people-pakistan',
@@ -123,7 +122,6 @@ class SeoSitemapControllerTest extends TestCase
             '/templates/student-budget',
             '/templates/100k-family-budget',
             '/templates/joint-family-budget',
-            '/templates/50k-salary-survival-guide',
         ];
     }
 
