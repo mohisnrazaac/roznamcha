@@ -83,7 +83,7 @@ Executes the full invalidation pipeline:
    git log -1 --format="%h-%cd" --date=format-local:"%Y%m%dT%H%M%SZ" > .release
    ```
 3. **Upload Bundle & Refresh Script**:
-   - Upload compiled `public/build/` to both `rozapp/public/build/` and `public_html/build/`. Note: `/home/roznamch/public_html/build` is a **real directory** (not a symlink), so CI deploys `./deploy_bundle/public/build/` to both `./rozapp/public/build/` and `./public_html/build/` to keep them in sync. After FTP deploy, CI calls `POST_DEPLOY_URL` (which runs migrations if requested, restarts the SSR daemon, and purges public caches) and then runs `scripts/verify-assets.sh` and `scripts/verify-live.sh`.
+   - Upload compiled `public/build/` to both `rozapp/public/build/` and `public_html/build/`. Note: `/home/roznamch/public_html/build` is a **real directory** (not a symlink), so Papa's manual deploy uploads `./public/build/` (assets first, entry JS next, `manifest.json` last) to both `rozapp/public/build/` and `public_html/build/` to keep them in sync. After uploading, run `scripts/ops/server-ops.sh --apply restart-ssr`, `scripts/ops/server-ops.sh --apply purge-cache`, and `scripts/post-deploy-check.sh` (which wraps `scripts/verify-assets.sh` and `scripts/verify-live.sh`). GitHub Actions push deploys are disabled (`workflow_dispatch` only).
    - Upload compiled `bootstrap/ssr/` to `rozapp/bootstrap/ssr/`.
    - Upload modified application code to `rozapp/`.
    - Ensure the web-root `.htaccess` (`public_html/.htaccess`) contains the three block rules from `public/.htaccess` lines 15-17 (`ssr`, `.release`, and `build/.vite`).

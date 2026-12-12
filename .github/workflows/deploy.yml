@@ -1,9 +1,7 @@
 name: Deploy Roznamcha over FTP
 
+# GitHub CI/CD push deploys are disabled; Papa deploys manually using his shell method and scripts/ops/.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
       run_migrations:
