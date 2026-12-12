@@ -6,6 +6,7 @@ set -euo pipefail
 #   ping
 #   purge-cache
 #   restart-ssr
+#   set-release <sha>
 #   db-patch <patch-id> [--rollback]
 # Default: DRY-RUN. Pass --apply to execute.
 #
@@ -28,6 +29,12 @@ PATCH_ID="${ARGS[1]:-}"
 
 case "${ACTION}" in
   ping|purge-cache|restart-ssr) ;;
+  set-release)
+    if [[ -z "${PATCH_ID}" ]] || ! [[ "${PATCH_ID}" =~ ^[0-9a-f]{7,40}$ ]]; then
+      echo "Usage: $0 [--apply] set-release <7-40-char-hex-sha>" >&2
+      exit 1
+    fi
+    ;;
   db-patch)
     if [[ -z "${PATCH_ID}" ]]; then
       echo "Usage: $0 [--apply] [--rollback] db-patch <patch-id>" >&2
@@ -35,7 +42,7 @@ case "${ACTION}" in
     fi
     ;;
   *)
-    echo "Usage: $0 [--apply] {ping|purge-cache|restart-ssr|db-patch <patch-id> [--rollback]}" >&2
+    echo "Usage: $0 [--apply] {ping|purge-cache|restart-ssr|set-release <sha>|db-patch <patch-id> [--rollback]}" >&2
     exit 1
     ;;
 esac
@@ -167,12 +174,86 @@ if (\$action === 'purge-cache') {
     \$out['artisan'] = trim(Illuminate\Support\Facades\Artisan::output());
     header('X-LiteSpeed-Purge: *');
     @unlink(__FILE__);
+} elseif (\$action === 'set-release') {
+    \$sha = '${PATCH_ID}';
+    if (!preg_match('/^[0-9a-f]{7,40}\$/', \$sha)) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'invalid sha']);
+        @unlink(__FILE__);
+        exit;
+    }
+    \$newRelease = substr(\$sha, 0, 7) . '-' . gmdate('Ymd\THis\Z');
+    if (!preg_match('/^[0-9a-f]{7,40}-[0-9]{8}T[0-9]{6}Z\$/', \$newRelease)) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'invalid release format']);
+        @unlink(__FILE__);
+        exit;
+    }
+    \$releaseFile = base_path('.release');
+    \$oldRelease = file_exists(\$releaseFile) ? trim((string) file_get_contents(\$releaseFile)) : null;
+    file_put_contents(\$releaseFile, \$newRelease . "\n");
+    \$out['old_release'] = \$oldRelease;
+    \$out['new_release'] = \$newRelease;
+    @unlink(__FILE__);
 } elseif (\$action === 'restart-ssr') {
-    try {
-        Illuminate\Support\Facades\Artisan::call('inertia:stop-ssr');
-        \$out['stop'] = trim(Illuminate\Support\Facades\Artisan::output());
-    } catch (\Throwable \$e) {
-        \$out['stop_error'] = \$e->getMessage();
+    \$disabled = array_map('trim', explode(',', (string) ini_get('disable_functions')));
+    \$execAllowed = function_exists('exec') && !in_array('exec', \$disabled, true);
+    if (!\$execAllowed) {
+        \$out['ok'] = false;
+        \$out['started'] = false;
+        \$out['error'] = 'SSR NOT RESTARTED: exec() is disabled on host. Run manually via SSH: pkill -f "bootstrap/ssr/ssr.js" && nohup /opt/alt/alt-nodejs20/root/usr/bin/node /home/roznamch/rozapp/bootstrap/ssr/ssr.js > /home/roznamch/rozapp/storage/logs/ssr.log 2>&1 &';
+        @unlink(__FILE__);
+        echo json_encode(\$out);
+        exit;
+    }
+
+    \$findSsrPid = function () {
+        \$ssOut = [];
+        @exec('ss -ltnp 2>/dev/null | grep 13714', \$ssOut, \$ssRc);
+        foreach (\$ssOut as \$line) {
+            if (preg_match('/pid=(\d+)/', \$line, \$m)) {
+                return [(int) \$m[1], 'ss'];
+            }
+        }
+        \$pgOut = [];
+        @exec("pgrep -f 'bootstrap/ssr/ssr.js' 2>/dev/null", \$pgOut, \$pgRc);
+        foreach (\$pgOut as \$line) {
+            \$pid = (int) trim(\$line);
+            if (\$pid > 0) {
+                return [\$pid, 'pgrep'];
+            }
+        }
+        return [null, null];
+    };
+
+    [\$oldPid, \$pidSource] = \$findSsrPid();
+    \$out['old_pid'] = \$oldPid;
+    \$out['pid_source'] = \$pidSource;
+    if (\$oldPid !== null) {
+        \$stOut = [];
+        @exec('ps -o lstart= -p ' . (int) \$oldPid . ' 2>/dev/null', \$stOut);
+        \$out['old_start_time'] = trim(implode(' ', \$stOut));
+        @exec('kill -TERM ' . (int) \$oldPid . ' 2>/dev/null');
+        for (\$i = 0; \$i < 10; \$i++) {
+            \$chk = [];
+            @exec('kill -0 ' . (int) \$oldPid . ' 2>/dev/null', \$chk, \$rc);
+            if (\$rc !== 0) {
+                break;
+            }
+            usleep(500000);
+        }
+        \$chk = [];
+        @exec('kill -0 ' . (int) \$oldPid . ' 2>/dev/null', \$chk, \$rc);
+        if (\$rc === 0) {
+            @exec('kill -KILL ' . (int) \$oldPid . ' 2>/dev/null');
+            \$out['sent_sigkill'] = true;
+        }
+    } else {
+        \$hasSs = trim((string) @shell_exec('command -v ss 2>/dev/null')) !== '';
+        \$hasPgrep = trim((string) @shell_exec('command -v pgrep 2>/dev/null')) !== '';
+        if (!\$hasSs && !\$hasPgrep) {
+            \$out['warning'] = 'ss and pgrep unusable on host; fallback: pkill -f "bootstrap/ssr/ssr.js"';
+        }
     }
 
     // Wait up to 10s for port 13714 to be released
@@ -192,19 +273,24 @@ if (\$action === 'purge-cache') {
     exec(\$cmd);
 
     // Wait up to 15s for port 13714 to accept connections
-    \$started = false;
+    \$portAnswers = false;
     for (\$i = 0; \$i < 30; \$i++) {
         \$fp = @fsockopen('127.0.0.1', 13714, \$errno, \$errstr, 0.5);
         if (\$fp) {
             fclose(\$fp);
-            \$started = true;
+            \$portAnswers = true;
             break;
         }
         usleep(500000);
     }
+
+    [\$newPid, ] = \$findSsrPid();
+    \$out['new_pid'] = \$newPid;
+    \$started = \$portAnswers && (\$newPid !== null) && (\$newPid !== \$oldPid);
     \$out['started'] = \$started;
     if (!\$started) {
         \$out['ok'] = false;
+        \$out['error'] = 'SSR NOT RESTARTED';
     }
     @unlink(__FILE__);
 } elseif (\$action === 'db-patch') {
@@ -303,11 +389,16 @@ if [[ "${ACTION}" == "db-patch" ]]; then
   fi
 else
   log "LIFECYCLE: executing ${RUNNER_NAME} action=${ACTION}"
-  call_runner | tee -a "${LOG_FILE}"
+  RUNNER_RESP="$(call_runner)"
+  echo "${RUNNER_RESP}" | tee -a "${LOG_FILE}"
 fi
 echo "" | tee -a "${LOG_FILE}"
 
 if [[ "${ACTION}" == "restart-ssr" ]]; then
+  if ! echo "${RUNNER_RESP:-}" | grep -q '"started":true'; then
+    log "SSR NOT RESTARTED: runner reported started!=true"
+    exit 1
+  fi
   if curl -sS --max-time 30 "https://roznamcha.pk/tools/electricity-bill-estimator" | grep -q 'id="calculator"'; then
     log "SSR CHECK PASS: id=\"calculator\" present in server HTML"
   else

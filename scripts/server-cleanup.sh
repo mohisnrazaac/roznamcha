@@ -57,7 +57,7 @@ if [[ -z "${FTP_HOST:-}" || -z "${FTP_USER:-}" || -z "${FTP_PASS:-}" ]]; then
   exit 1
 fi
 
-CURL_FTP=(curl -sS -k --ssl-reqd --ftp-skip-pasv-ip --max-time 60 --retry 3 --user "${FTP_USER}:${FTP_PASS}")
+CURL_FTP=(curl -sS -k --ssl-reqd --ftp-skip-pasv-ip --max-time 180 --retry 3 --retry-delay 5 --user "${FTP_USER}:${FTP_PASS}")
 
 # Parse allowlist sections
 DELETE_ITEMS=()
@@ -143,17 +143,20 @@ for f in "${DELETE_IF_PLACEHOLDER[@]}"; do
 done
 
 # Fetch long listing for REPORT_ONLY metadata (size, last-modified) and file count
+t_meta=$SECONDS
 LONG_LISTING="$("${CURL_FTP[@]}" "ftp://${FTP_HOST}/public_html/" 2>/dev/null | tr -d '\r' || true)"
+log "TIMING: long_listing took $((SECONDS - t_meta))s"
 for item in "${REPORT_ONLY[@]}"; do
   if in_listing "$item"; then
+    t_item=$SECONDS
     META_LINE="$(echo "${LONG_LISTING}" | awk -v name="${item}" '$NF == name {print $0; exit}')"
     ITEM_SIZE="$(echo "${META_LINE}" | awk '{print $5}')"
     ITEM_DATE="$(echo "${META_LINE}" | awk '{print $6, $7, $8}')"
     if [[ "${META_LINE}" == d* ]]; then
       FILE_COUNT="$("${CURL_FTP[@]}" "ftp://${FTP_HOST}/public_html/${item}/" -l 2>/dev/null | tr -d '\r' | grep -c . || echo "?")"
-      log "REPORT ONLY (dir, not deleted): public_html/${item}/ | size=${ITEM_SIZE:-?} | files=${FILE_COUNT} | modified=${ITEM_DATE:-?}"
+      log "REPORT ONLY (dir, not deleted): public_html/${item}/ | size=${ITEM_SIZE:-?} | files=${FILE_COUNT} | modified=${ITEM_DATE:-?} | elapsed=$((SECONDS - t_item))s"
     else
-      log "REPORT ONLY (file, not deleted): public_html/${item} | size=${ITEM_SIZE:-?} | files=1 | modified=${ITEM_DATE:-?}"
+      log "REPORT ONLY (file, not deleted): public_html/${item} | size=${ITEM_SIZE:-?} | files=1 | modified=${ITEM_DATE:-?} | elapsed=$((SECONDS - t_item))s"
     fi
   fi
 done

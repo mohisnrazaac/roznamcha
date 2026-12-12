@@ -29,8 +29,10 @@ check() {
 log "=== post-deploy-check.sh (${BASE_URL}) at ${DATE_TAG} ==="
 
 REL="$(curl -sI "${BASE_URL}/" | awk -F': ' 'tolower($1)=="x-app-release"{print $2}' | tr -d '\r\n')"
-log "X-App-Release: ${REL:-NONE}"
+EXPECTED_SHA="$(git -C "${ROOT_DIR}" rev-parse --short HEAD)"
+log "X-App-Release: ${REL:-NONE} (expected prefix: ${EXPECTED_SHA}-)"
 check "X-App-Release present" "[[ -n '${REL}' ]]"
+check "X-App-Release matches HEAD (${EXPECTED_SHA})" "[[ '${REL}' == ${EXPECTED_SHA}-* ]]"
 
 log "--- Running verify-assets.sh ---"
 if bash "${ROOT_DIR}/scripts/verify-assets.sh" "${BASE_URL}" >> "${OUT_FILE}" 2>&1; then
