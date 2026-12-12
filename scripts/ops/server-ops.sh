@@ -168,8 +168,12 @@ if (\$action === 'purge-cache') {
     header('X-LiteSpeed-Purge: *');
     @unlink(__FILE__);
 } elseif (\$action === 'restart-ssr') {
-    Illuminate\Support\Facades\Artisan::call('inertia:stop-ssr');
-    \$out['stop'] = trim(Illuminate\Support\Facades\Artisan::output());
+    try {
+        Illuminate\Support\Facades\Artisan::call('inertia:stop-ssr');
+        \$out['stop'] = trim(Illuminate\Support\Facades\Artisan::output());
+    } catch (\Throwable \$e) {
+        \$out['stop_error'] = \$e->getMessage();
+    }
 
     // Wait up to 10s for port 13714 to be released
     \$portFree = false;
