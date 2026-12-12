@@ -38,23 +38,6 @@ All D1–D4 code, workflow, and SQL patch changes are present in the repository 
 - **F3 (Tool anchors)**: Added prominent `Go to the calculator` anchor button (`min-h-[44px]`, smooth scroll) in `resources/js/Layouts/ToolLayout.jsx` and `id="calculator"` with `scroll-mt-24` on all 5 tool pages (`MonthlyHouseholdBudgetCalculator.jsx`, `ElectricityBillEstimator.jsx`, `SchoolFeesPlanner.jsx`, `RationCostEstimator.jsx`, `SolarRoiCalculator.jsx`).
 - **F4 (Urdu RTL)**: Added `isMostlyArabicScript()` detection in `app/Http/Controllers/BlogPublicController.php` (`is_rtl` prop + `inLanguage: "ur"` in JSON-LD) and `lang="ur" dir="rtl"` on title, excerpt, and article body in `resources/js/Pages/Public/Blog/Show.jsx` while keeping header, footer, and related links LTR. Added `test_urdu_article_sets_rtl_flag_and_in_language_json_ld` in `tests/Feature/BlogPublicTest.php` (`17 passed, 120 assertions`).
 
-### GitHub Actions Status (R5)
-- `62f7cfe` | `Deploy Roznamcha over FTP` | `completed` | `success`
-- `f9ff6ad` | `Deploy Roznamcha over FTP` | `completed` | `failure`
-
-### F5 + F6 (DB Patches & Cache Purge Runner)
-- **Blocked**: FTPS connection from local machine to `ftp.roznamcha.pk` timed out (`curl: (28) Operation timed out`) after the GitHub Actions deploy. No runner file was left on the server or locally.
-
----
-
-## Phase D.1 Follow-Up (10 Dec 2026)
-
-### F1–F4 Status
-- **F1**: `/build/.ftp-deploy-sync-state.json` returns `HTTP 403` (hardened via `public/build/.htaccess` in `.github/workflows/deploy.yml`).
-- **F2**: `scripts/verify-live.sh` updated and passing.
-- **F3**: Calculator jump links (`id="calculator"`, `scroll-mt-24`) are live on all 5 tool pages.
-- **F4**: Urdu article `inLanguage: "ur"` and RTL wrapping are live.
-
 ### F5 + F6 — Automated DB Patches & Cache Purge (R1–R3)
 - Executed via a one-time, token-authenticated PHP runner (`rzn-patch-<hex>.php`) uploaded to `public_html/`, invoked over HTTPS POST (`mode=dry`, then `mode=apply`), and immediately unlinked + verified `404` on cleanup.
 - **Patches applied**:

@@ -83,7 +83,7 @@ Executes the full invalidation pipeline:
    git log -1 --format="%h-%cd" --date=format-local:"%Y%m%dT%H%M%SZ" > .release
    ```
 3. **Upload Bundle & Refresh Script**:
-   - Upload compiled `public/build/` to `rozapp/public/build/`. Note: `/home/roznamch/public_html/build` is a symlink pointing to `/home/roznamch/rozapp/public/build`, ensuring web assets (`app-*.css`, `app-*.js`) served by LiteSpeed remain automatically in sync with the active application release. (If re-creating the link: `ln -sfn /home/roznamch/rozapp/public/build /home/roznamch/public_html/build`).
+   - Upload compiled `public/build/` to both `rozapp/public/build/` and `public_html/build/`. Note: `/home/roznamch/public_html/build` is a **real directory** (not a symlink), so CI deploys `./deploy_bundle/public/build/` to both `./rozapp/public/build/` and `./public_html/build/` to keep them in sync. After FTP deploy, CI calls `POST_DEPLOY_URL` (which runs migrations if requested, restarts the SSR daemon, and purges public caches) and then runs `scripts/verify-assets.sh` and `scripts/verify-live.sh`.
    - Upload compiled `bootstrap/ssr/` to `rozapp/bootstrap/ssr/`.
    - Upload modified application code to `rozapp/`.
    - Ensure the web-root `.htaccess` (`public_html/.htaccess`) contains the three block rules from `public/.htaccess` lines 15-17 (`ssr`, `.release`, and `build/.vite`).

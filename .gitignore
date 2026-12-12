@@ -55,3 +55,4 @@ __pycache__/
 .aider*
 /public/ssr/
 /archive/
+ops-logs/
