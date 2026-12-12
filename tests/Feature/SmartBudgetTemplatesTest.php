@@ -75,6 +75,7 @@ class SmartBudgetTemplatesTest extends TestCase
         $response->assertInertia(fn (AssertableInertia $page) => $page
             ->component('Templates/Show')
             ->where('template.slug', '50k-salary-survival-guide')
+            ->where('seo.title', fn (string $title) => mb_strlen($title) <= 60)
             ->has('budget.categories')
         );
     }

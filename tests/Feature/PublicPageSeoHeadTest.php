@@ -246,7 +246,7 @@ class PublicPageSeoHeadTest extends TestCase
 
         $showResponse = $this->get(route('templates.show', ['slug' => $template->slug]));
         $showResponse->assertOk();
-        $showResponse->assertSee('<title inertia>SEO Test Salary Guide | Smart Budget Templates | Roznamcha</title>', false);
+        $showResponse->assertSee('<title inertia>SEO Test Salary Guide | Budget Templates | Roznamcha</title>', false);
         $showResponse->assertSee('meta name="description" content="Preview a Pakistan-specific survival budget template, save it to your household, and download the free PDF after login."', false);
         $showResponse->assertSee('link rel="canonical" href="'.$this->publicRouteUrl('templates.show', ['slug' => $template->slug]).'" inertia="canonical"', false);
         $showResponse->assertSee('type="application/ld+json" inertia="page-jsonld"', false);

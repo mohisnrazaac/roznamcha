@@ -18,6 +18,5 @@ return [
         'how-to-use-digital-roznamcha-for-business-and-personal-finance-2025' => 'Track Daily Expenses Digitally in Pakistan',
         'pakistani-family-monthly-expense-control' => 'How to Control Family Expenses in Pakistan',
         'ghar-ka-monthly-budget' => 'گھر کا ماہانہ بجٹ کیسے بنائیں',
-        '50k-salary-survival-guide' => '50k Salary Survival Guide',
     ],
 ];

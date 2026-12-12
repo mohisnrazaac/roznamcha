@@ -264,8 +264,11 @@ class TemplateController extends Controller
         $url = $this->urlGenerator->routeUrl('templates.show', ['slug' => $template->slug]);
         $siteUrl = $this->urlGenerator->baseUrl();
 
+        $suffix = ' | Budget Templates | Roznamcha';
+        $shortTitle = Str::limit($template->title, 60 - mb_strlen($suffix), '');
+
         return [
-            'title' => "{$template->title} | Smart Budget Templates | Roznamcha",
+            'title' => "{$shortTitle}{$suffix}",
             'description' => match ($template->slug) {
                 '50k-salary-survival-guide' => 'PKR 50,000 monthly household survival budget template for Pakistani families: ration allocations, utility slab planning, and emergency buffers.',
                 '100k-family-budget' => 'PKR 100,000 middle-class family budget template in Pakistan: rent, school fees, grocery basket breakdown, and monthly savings allocation.',
