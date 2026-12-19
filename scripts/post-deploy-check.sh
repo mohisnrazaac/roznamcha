@@ -98,5 +98,15 @@ for sf in \
   check "Stray static ${sf} -> 404 (got ${CODE})" "[[ '${CODE}' == '404' ]]"
 done
 
+# Check that noindex/utility pages do not include adsbygoogle.js
+for path in /features /templates /templates/50k-salary-survival-guide /about /contact /privacy-policy /terms-of-service /disclaimer /blog; do
+    if curl -sL --max-time 10 "${BASE_URL}${path}" | grep -q "adsbygoogle.js"; then
+        log "FAIL: ${path} contains adsbygoogle.js"
+        FAIL=1
+    else
+        log "PASS: ${path} has no adsbygoogle.js"
+    fi
+done
+
 log "=== post-deploy-check.sh finished (FAIL=${FAIL}) ==="
 exit "${FAIL}"

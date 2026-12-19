@@ -1,0 +1,13 @@
+{
+  "description": "Replace PBS root link with verified Price Statistics deep link",
+  "rollback_note": "server-ops.sh --rollback db-patch 2026-12-19_ghar-ka-monthly-budget",
+  "table": "blog_posts",
+  "where": { "slug": "ghar-ka-monthly-budget" },
+  "replacements": [
+    {
+      "column": "content",
+      "find": "https://www.pbs.gov.pk/",
+      "replace": "https://www.pbs.gov.pk/content/price-statistics"
+    }
+  ]
+}

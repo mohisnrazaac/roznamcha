@@ -39,8 +39,8 @@ class AdsenseSearchSurfaceCleanupTest extends TestCase
         }
 
         $response->assertSee($this->publicUrl('/blog/published-approval-check'), false);
-        $response->assertSee($this->publicUrl('/templates/50k-salary-survival-guide'), false);
-        $this->assertSame(count($this->coreUrls()) + 2, substr_count($response->getContent(), '<url>'));
+        $response->assertDontSee($this->publicUrl('/templates/50k-salary-survival-guide'), false);
+        $this->assertSame(count($this->coreUrls()) + 1, substr_count($response->getContent(), '<url>'));
     }
 
     public function test_template_sitemap_keeps_index_page_but_excludes_template_details(): void

@@ -1,0 +1,13 @@
+{
+  "description": "Replace PBS root link with verified Price Statistics deep link in pakistan-inflation-9-2-percent-july-2026-household-budget",
+  "rollback_note": "server-ops.sh --rollback db-patch 2026-12-19_pakistan-inflation-9-2-percent-july-2026-household-budget",
+  "table": "blog_posts",
+  "where": { "slug": "pakistan-inflation-9-2-percent-july-2026-household-budget" },
+  "replacements": [
+    {
+      "column": "content",
+      "find": "https://www.pbs.gov.pk/",
+      "replace": "https://www.pbs.gov.pk/content/price-statistics"
+    }
+  ]
+}

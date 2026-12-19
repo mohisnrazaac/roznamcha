@@ -7,7 +7,7 @@ import SaveWall from '../../../Components/Activation/SaveWall';
 import FinancialDisclaimer from '../../../Components/Public/FinancialDisclaimer';
 import SlabCliffVisualizer from '../../../Components/Calculators/SlabCliffVisualizer';
 import ApplianceBreakdown from '../../../Components/Calculators/ApplianceBreakdown';
-import { APPLIANCE_PRESETS } from '../../../lib/electricityTariff';
+import { APPLIANCE_PRESETS, calculatePakistanElectricityBill } from '../../../lib/electricityTariff';
 import AuthorEditorialBlock from '../../../Components/AuthorEditorialBlock';
 import RelatedLinksBlock from '../../../Components/RelatedLinksBlock';
 import HouseholdPlanningSuite from '../../../Components/Public/HouseholdPlanningSuite';
@@ -423,48 +423,43 @@ export default function ElectricityBillEstimator({
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 bg-white text-slate-600">
-                                <tr>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-medium text-slate-900">100 Units</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 text-emerald-700 font-medium">Protected</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3">Rs 10.54 / unit</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3">Rs 1,054</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-slate-900">~Rs 1,690</td>
-                                </tr>
-                                <tr>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-medium text-slate-900">100 Units</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 text-amber-700 font-medium">Unprotected</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3">Rs 22.44 / unit (non-telescopic)</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3">Rs 2,244</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-slate-900">~Rs 4,288</td>
-                                </tr>
-                                <tr>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-medium text-slate-900">200 Units</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 text-emerald-700 font-medium">Protected</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3">100 @ Rs 10.54 + 100 @ Rs 13.01</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3">Rs 2,355</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-slate-900">~Rs 3,580</td>
-                                </tr>
-                                <tr className="bg-rose-50/50">
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-bold text-rose-900">201 Units (Cliff Jump!)</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 text-rose-700 font-bold">Unprotected</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 text-rose-800">All 201 @ Rs 33.15 / unit</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-rose-800">Rs 6,663</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-bold text-rose-900">~Rs 10,210 (+185% surge)</td>
-                                </tr>
-                                <tr>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-medium text-slate-900">300 Units</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 text-amber-700 font-medium">Unprotected</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3">All 300 @ Rs 33.15 / unit</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3">Rs 9,945</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-slate-900">~Rs 15,000</td>
-                                </tr>
-                                <tr>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-medium text-slate-900">500 Units</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 text-amber-700 font-medium">Unprotected</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3">All 500 @ Rs 40.17 / unit</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3">Rs 20,085</td>
-                                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-slate-900">~Rs 30,500 (incl. 7.5% Adv Tax)</td>
-                                </tr>
+                                {[
+                                    { units: 100, category: 'protected', label: '100 Units', categoryLabel: 'Protected', rateLabel: 'Rs 10.54 / unit', isCliff: false },
+                                    { units: 100, category: 'unprotected', label: '100 Units', categoryLabel: 'Unprotected', rateLabel: 'Rs 22.44 / unit', isCliff: false },
+                                    { units: 200, category: 'protected', label: '200 Units', categoryLabel: 'Protected', rateLabel: '100 @ Rs 10.54 + 100 @ Rs 13.01', isCliff: false },
+                                    { units: 201, category: 'unprotected', label: '201 Units (Cliff Jump!)', categoryLabel: 'Unprotected', rateLabel: 'Progressive up to Rs 33.10 / unit', isCliff: true },
+                                    { units: 300, category: 'unprotected', label: '300 Units', categoryLabel: 'Unprotected', rateLabel: 'Progressive up to Rs 33.10 / unit', isCliff: false },
+                                    { units: 500, category: 'unprotected', label: '500 Units', categoryLabel: 'Unprotected', rateLabel: 'Progressive up to Rs 40.22 / unit', isCliff: false },
+                                    { units: 700, category: 'unprotected', label: '700 Units', categoryLabel: 'Unprotected', rateLabel: 'Progressive up to Rs 42.76 / unit', isCliff: false },
+                                    { units: 701, category: 'unprotected', label: '701 Units', categoryLabel: 'Unprotected', rateLabel: 'Progressive up to Rs 47.69 / unit', isCliff: false },
+                                ].map((row) => {
+                                    const calc = calculatePakistanElectricityBill(row.units, 'lesco', row.category);
+                                    return (
+                                        <tr key={`${row.units}-${row.category}`} className={row.isCliff ? 'bg-rose-50/50' : ''}>
+                                            <td className={`px-3 py-2 sm:px-4 sm:py-3 ${row.isCliff ? 'font-bold text-rose-900' : 'font-medium text-slate-900'}`}>
+                                                {row.label}
+                                            </td>
+                                            <td className={`px-3 py-2 sm:px-4 sm:py-3 font-medium ${
+                                                row.isCliff
+                                                    ? 'text-rose-700 font-bold'
+                                                    : row.category === 'protected'
+                                                        ? 'text-emerald-700'
+                                                        : 'text-amber-700'
+                                            }`}>
+                                                {row.categoryLabel}
+                                            </td>
+                                            <td className={`px-3 py-2 sm:px-4 sm:py-3 ${row.isCliff ? 'text-rose-800' : ''}`}>
+                                                {row.rateLabel}
+                                            </td>
+                                            <td className={`px-3 py-2 sm:px-4 sm:py-3 ${row.isCliff ? 'font-semibold text-rose-800' : ''}`}>
+                                                Rs {formatCurrency(calc.baseEnergyCost)}
+                                            </td>
+                                            <td className={`px-3 py-2 sm:px-4 sm:py-3 ${row.isCliff ? 'font-bold text-rose-900' : 'font-semibold text-slate-900'}`}>
+                                                ~Rs {formatCurrency(calc.totalBill)}
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
                             </tbody>
                         </table>
                     </div>

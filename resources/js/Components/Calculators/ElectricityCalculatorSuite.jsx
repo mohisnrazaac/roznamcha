@@ -6,6 +6,7 @@ import SlabCliffVisualizer from './SlabCliffVisualizer';
 import ApplianceBreakdown from './ApplianceBreakdown';
 import SolarTeaserCard from './SolarTeaserCard';
 import {
+    TARIFF_METADATA,
     DISCO_PRESETS,
     APPLIANCE_PRESETS,
     calculatePakistanElectricityBill,
@@ -37,6 +38,7 @@ export default function ElectricityCalculatorSuite({
 
     // Central Units state
     const [units, setUnits] = useState(initialUnits);
+    const [fpaOverride, setFpaOverride] = useState('');
 
     // Calculated total from appliances
     const totalApplianceUnits = useMemo(
@@ -46,8 +48,13 @@ export default function ElectricityCalculatorSuite({
 
     // Bill calculation results
     const billData = useMemo(
-        () => calculatePakistanElectricityBill(units, selectedDisco),
-        [units, selectedDisco]
+        () => calculatePakistanElectricityBill(
+            units,
+            selectedDisco,
+            null,
+            fpaOverride === '' ? null : Number(fpaOverride)
+        ),
+        [units, selectedDisco, fpaOverride]
     );
 
     const breakdownRef = useRef(null);
@@ -205,8 +212,32 @@ export default function ElectricityCalculatorSuite({
                             <span className="text-[11px] text-blue-200/80 block mt-0.5">
                                 Incl. Surcharges & Taxes
                             </span>
+                            <div className="mt-2 pt-2 border-t border-white/15 flex items-center justify-between gap-2 text-[11px]">
+                                <label htmlFor="fpa-estimate-input" className="text-blue-200">
+                                    FCA/FPA (Rs/unit):
+                                </label>
+                                <input
+                                    id="fpa-estimate-input"
+                                    type="number"
+                                    step="0.1"
+                                    value={fpaOverride === '' ? billData.fpaRate : fpaOverride}
+                                    onChange={(e) => setFpaOverride(e.target.value)}
+                                    className="w-16 rounded bg-white/10 px-1.5 py-0.5 text-right text-white font-semibold border border-white/20 focus:outline-none focus:ring-1 focus:ring-blue-300"
+                                />
+                            </div>
                         </div>
                     </div>
+                    <p className="mt-2 text-[11px] text-slate-500 text-right">
+                        Rates as of {TARIFF_METADATA.asOfDate}, source:{' '}
+                        <a
+                            href={TARIFF_METADATA.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-slate-700"
+                        >
+                            {TARIFF_METADATA.sourceLabel}
+                        </a>
+                    </p>
                 </div>
 
                 {/* Live Bill Breakdown Drawer */}

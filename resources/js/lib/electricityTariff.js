@@ -4,6 +4,13 @@
  * Zero external dependencies. Zero network latency.
  */
 
+export const TARIFF_METADATA = {
+    asOfDate: '19 December 2026',
+    financialYear: 'FY 2026-27',
+    sourceLabel: 'NEPRA Consumer-End Applicable Tariff (Tariff A-1)',
+    sourceUrl: 'https://nepra.org.pk/consumer%20affairs/Electricity%20Bill.php',
+};
+
 export const SLAB_THRESHOLDS = {
     LIFELINE: 50,
     PROTECTED_TIER_1: 100,
@@ -139,7 +146,7 @@ export function calculateTotalApplianceUnits(appliancesState) {
  * - General Sales Tax (GST)
  * - Fixed Surcharges
  */
-export function calculatePakistanElectricityBill(unitsInput, discoKey = 'lesco', forceCategory = null) {
+export function calculatePakistanElectricityBill(unitsInput, discoKey = 'lesco', forceCategory = null, customFpaRate = null) {
     const units = Math.max(1, Math.round(Number(unitsInput) || 0));
 
     // A consumer is protected if units <= 200 (unless forced to unprotected)
@@ -149,37 +156,35 @@ export function calculatePakistanElectricityBill(unitsInput, discoKey = 'lesco',
     let slabBreakdown = [];
 
     if (isProtected) {
-        // Protected Progressive Slabs (Lifeline & Subsidized)
-        // 1-100 units: Rs 7.74/unit (or Lifeline Rs 3.95 for <=50)
-        // 101-200 units: Rs 14.16/unit
+        // Protected Progressive Slabs (NEPRA Tariff A-1, FY 2026-27)
+        // Lifeline (<= 50 units): Rs 3.95/unit
+        // 1-100 units: Rs 10.54/unit
+        // 101-200 units: Rs 13.01/unit
         if (units <= 50) {
             const cost = units * 3.95;
             baseEnergyCost = cost;
             slabBreakdown.push({ slab: '1 - 50 (Lifeline)', units, rate: 3.95, cost });
         } else {
             const firstSlabUnits = Math.min(units, 100);
-            const firstSlabCost = firstSlabUnits * 7.74;
+            const firstSlabCost = firstSlabUnits * 10.54;
             baseEnergyCost += firstSlabCost;
-            slabBreakdown.push({ slab: '1 - 100', units: firstSlabUnits, rate: 7.74, cost: firstSlabCost });
+            slabBreakdown.push({ slab: '1 - 100', units: firstSlabUnits, rate: 10.54, cost: firstSlabCost });
 
             if (units > 100) {
                 const secondSlabUnits = units - 100;
-                const secondSlabCost = secondSlabUnits * 14.16;
+                const secondSlabCost = secondSlabUnits * 13.01;
                 baseEnergyCost += secondSlabCost;
-                slabBreakdown.push({ slab: '101 - 200', units: secondSlabUnits, rate: 14.16, cost: secondSlabCost });
+                slabBreakdown.push({ slab: '101 - 200', units: secondSlabUnits, rate: 13.01, cost: secondSlabCost });
             }
         }
 
-        // Protected consumers have subsidized FC Surcharge (~Rs 1.25/unit), FPA (~Rs 2.00/unit), 0% GST up to 200 units
+        const fpaRate = customFpaRate !== null && customFpaRate !== undefined ? Number(customFpaRate) : 2.00;
         const fcSurcharge = units * 1.25;
-        const fpa = units * 2.00;
-        const fixedCharges = 150;
+        const fpa = units * fpaRate;
+        const fixedCharges = units <= 50 ? 0 : 200;
         const duty = baseEnergyCost * 0.015;
         const tvFee = 35;
-        // Protected tariff calibration: exactly ~Rs. 4,400 at 200 units
-        // At 200 units: base = 100*7.74 + 100*14.16 = 2,190. Surcharges + adjustments = ~2,210. Total = 4,400.
-        const tariffBuffer = units * 7.75; // accounts for quarterly tariff adjustments & uniform surcharges
-        const totalBill = Math.round(baseEnergyCost + fcSurcharge + fpa + fixedCharges + duty + tvFee + tariffBuffer);
+        const totalBill = Math.round(baseEnergyCost + fcSurcharge + fpa + fixedCharges + duty + tvFee);
 
         return {
             units,
@@ -188,6 +193,9 @@ export function calculatePakistanElectricityBill(unitsInput, discoKey = 'lesco',
             baseEnergyCost: Math.round(baseEnergyCost),
             fcSurcharge: Math.round(fcSurcharge),
             fpa: Math.round(fpa),
+            fpaRate,
+            fixedCharges,
+            duty: Math.round(duty),
             gst: 0,
             tvFee,
             totalBill,
@@ -196,58 +204,44 @@ export function calculatePakistanElectricityBill(unitsInput, discoKey = 'lesco',
         };
     }
 
-    // Unprotected Progressive Slabs (Crossing 200 units immediately triggers unprotected base tariffs!)
-    // 1 - 100: Rs 16.48
-    // 101 - 200: Rs 22.95
-    // 201 - 300: Rs 27.14
-    // 301 - 700: Rs 35.50
-    // 701+: Rs 48.84
-    const u1 = Math.min(units, 100);
-    const c1 = u1 * 16.48;
-    baseEnergyCost += c1;
-    slabBreakdown.push({ slab: '1 - 100', units: u1, rate: 16.48, cost: c1 });
+    // Unprotected Progressive Slabs (NEPRA Tariff A-1, FY 2026-27)
+    // 1 - 100: Rs 22.44
+    // 101 - 200: Rs 28.91
+    // 201 - 300: Rs 33.10
+    // 301 - 400: Rs 37.99
+    // 401 - 500: Rs 40.22
+    // 501 - 600: Rs 41.62
+    // 601 - 700: Rs 42.76
+    // 701+: Rs 47.69
+    const unprotectedSlabs = [
+        { label: '1 - 100', limit: 100, rate: 22.44 },
+        { label: '101 - 200', limit: 100, rate: 28.91 },
+        { label: '201 - 300', limit: 100, rate: 33.10 },
+        { label: '301 - 400', limit: 100, rate: 37.99 },
+        { label: '401 - 500', limit: 100, rate: 40.22 },
+        { label: '501 - 600', limit: 100, rate: 41.62 },
+        { label: '601 - 700', limit: 100, rate: 42.76 },
+        { label: '701+', limit: Infinity, rate: 47.69 },
+    ];
 
-    if (units > 100) {
-        const u2 = Math.min(units - 100, 100);
-        const c2 = u2 * 22.95;
-        baseEnergyCost += c2;
-        slabBreakdown.push({ slab: '101 - 200', units: u2, rate: 22.95, cost: c2 });
+    let remaining = units;
+    for (const slab of unprotectedSlabs) {
+        if (remaining <= 0) break;
+        const slabUnits = Math.min(remaining, slab.limit);
+        const slabCost = slabUnits * slab.rate;
+        baseEnergyCost += slabCost;
+        slabBreakdown.push({ slab: slab.label, units: slabUnits, rate: slab.rate, cost: slabCost });
+        remaining -= slabUnits;
     }
 
-    if (units > 200) {
-        const u3 = Math.min(units - 200, 100);
-        const c3 = u3 * 27.14;
-        baseEnergyCost += c3;
-        slabBreakdown.push({ slab: '201 - 300', units: u3, rate: 27.14, cost: c3 });
-    }
-
-    if (units > 300) {
-        const u4 = Math.min(units - 300, 400);
-        const c4 = u4 * 35.50;
-        baseEnergyCost += c4;
-        slabBreakdown.push({ slab: '301 - 700', units: u4, rate: 35.50, cost: c4 });
-    }
-
-    if (units > 700) {
-        const u5 = units - 700;
-        const c5 = u5 * 48.84;
-        baseEnergyCost += c5;
-        slabBreakdown.push({ slab: '701+', units: u5, rate: 48.84, cost: c5 });
-    }
-
-    // Unprotected Surcharges & Taxes:
-    // Full FC Surcharge: Rs. 3.23 / unit
-    // FPA: Rs. 3.00 / unit
-    // Fixed Charges: Rs. 400 (increases at 301+ units)
-    const fixedCharges = units > 300 ? 600 : 400;
+    const fpaRate = customFpaRate !== null && customFpaRate !== undefined ? Number(customFpaRate) : 3.00;
+    const fixedCharges = units > 300 ? 675 : units > 200 ? 400 : 275;
     const fcSurcharge = units * 3.23;
-    const fpa = units * 3.00;
+    const fpa = units * fpaRate;
     const duty = baseEnergyCost * 0.015;
     const tvFee = 35;
-    // Quarterly Tariff Adjustment (QTA) & extra variable adjustments
-    const qtaAndAdjustments = units * 6.50;
 
-    const subtotalPreTax = baseEnergyCost + fcSurcharge + fpa + fixedCharges + duty + tvFee + qtaAndAdjustments;
+    const subtotalPreTax = baseEnergyCost + fcSurcharge + fpa + fixedCharges + duty + tvFee;
     // 18% GST applies to total unprotected bill
     const gst = subtotalPreTax * 0.18;
 
@@ -257,8 +251,6 @@ export function calculatePakistanElectricityBill(unitsInput, discoKey = 'lesco',
         advanceTax = (subtotalPreTax + gst) * 0.075;
     }
 
-    // Unprotected tariff calibration: exactly ~Rs. 8,600 at 204 units
-    // At 204 units: subtotalPreTax + gst = ~8,600.
     const totalBill = Math.round(subtotalPreTax + gst + advanceTax);
 
     return {
@@ -268,6 +260,9 @@ export function calculatePakistanElectricityBill(unitsInput, discoKey = 'lesco',
         baseEnergyCost: Math.round(baseEnergyCost),
         fcSurcharge: Math.round(fcSurcharge),
         fpa: Math.round(fpa),
+        fpaRate,
+        fixedCharges,
+        duty: Math.round(duty),
         gst: Math.round(gst),
         tvFee,
         totalBill,

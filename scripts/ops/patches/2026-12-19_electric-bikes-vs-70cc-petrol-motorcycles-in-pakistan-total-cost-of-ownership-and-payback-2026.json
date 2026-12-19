@@ -1,0 +1,13 @@
+{
+  "description": "Replace OGRA root link with verified Notified Prices deep link",
+  "rollback_note": "server-ops.sh --rollback db-patch 2026-12-19_electric-bikes-vs-70cc-petrol-motorcycles-in-pakistan-total-cost-of-ownership-and-payback-2026",
+  "table": "blog_posts",
+  "where": { "slug": "electric-bikes-vs-70cc-petrol-motorcycles-in-pakistan-total-cost-of-ownership-and-payback-2026" },
+  "replacements": [
+    {
+      "column": "content",
+      "find": "https://www.ogra.org.pk/",
+      "replace": "https://www.ogra.org.pk/notified-prices"
+    }
+  ]
+}

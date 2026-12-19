@@ -155,7 +155,6 @@ class HandleInertiaRequests extends Middleware
 
         return in_array($routeName, [
             'public.home',
-            'public.features.expense-tracker-pakistan',
             'public.tools.ration-cost-estimator',
             'public.tools.monthly-household-budget-calculator',
             'public.tools.school-fees-planner',

@@ -1,0 +1,13 @@
+{
+  "description": "Replace OGRA root link with verified Notified Prices deep link",
+  "rollback_note": "server-ops.sh --rollback db-patch 2026-12-19_fuel-price-deregulation-in-pakistan-transport-inflation-and-commuter-survival-guide",
+  "table": "blog_posts",
+  "where": { "slug": "fuel-price-deregulation-in-pakistan-transport-inflation-and-commuter-survival-guide" },
+  "replacements": [
+    {
+      "column": "content",
+      "find": "https://www.ogra.org.pk/",
+      "replace": "https://www.ogra.org.pk/notified-prices"
+    }
+  ]
+}

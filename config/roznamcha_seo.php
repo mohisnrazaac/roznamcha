@@ -19,6 +19,7 @@ return [
     'search_surface' => [
         'noindex_page_types' => ['petrol', 'electricity', 'ration'],
         'noindex_template_slugs' => [
+            '50k-salary-survival-guide',
             'student-budget',
             '100k-family-budget',
             'joint-family-budget',
