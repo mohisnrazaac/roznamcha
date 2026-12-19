@@ -7,7 +7,7 @@ import SaveWall from '../../../Components/Activation/SaveWall';
 import FinancialDisclaimer from '../../../Components/Public/FinancialDisclaimer';
 import SlabCliffVisualizer from '../../../Components/Calculators/SlabCliffVisualizer';
 import ApplianceBreakdown from '../../../Components/Calculators/ApplianceBreakdown';
-import { APPLIANCE_PRESETS, calculatePakistanElectricityBill } from '../../../lib/electricityTariff';
+import { APPLIANCE_PRESETS, calculatePakistanElectricityBill, TARIFF_METADATA, TOP_SLAB_RATE } from '../../../lib/electricityTariff';
 import AuthorEditorialBlock from '../../../Components/AuthorEditorialBlock';
 import RelatedLinksBlock from '../../../Components/RelatedLinksBlock';
 import HouseholdPlanningSuite from '../../../Components/Public/HouseholdPlanningSuite';
@@ -75,6 +75,7 @@ export default function ElectricityBillEstimator({
     const [form, setForm] = React.useState({
         units_used: prefilledInputs.units_used ?? defaults?.units_used ?? 250,
         user_category: prefilledInputs.user_category ?? defaults?.user_category ?? 'unprotected',
+        fpa_rate: 1.5,
     });
 
     const defaultAppliances = React.useMemo(() => {
@@ -243,9 +244,22 @@ export default function ElectricityBillEstimator({
                         </select>
                     </label>
 
+                    <label className="block space-y-1.5">
+                        <span className="text-sm font-medium text-slate-700">FCA / FPA Rate (Rs/unit)</span>
+                        <input
+                            type="number"
+                            step="0.1"
+                            min="-10"
+                            max="25"
+                            value={form.fpa_rate}
+                            onChange={(e) => setForm((prev) => ({ ...prev, fpa_rate: e.target.value }))}
+                            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#001a4a] focus:outline-none"
+                        />
+                    </label>
+
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 space-y-1">
                         <p>GST applied in estimate: {effectiveGst}%</p>
-                        <p>FPA and surcharges use estimated monthly rates.</p>
+                        <p>FPA/FCA is editable above (default Rs 1.50/unit).</p>
                     </div>
 
                     {error ? (
@@ -328,6 +342,16 @@ export default function ElectricityBillEstimator({
                         <p className="text-xs text-slate-500 mt-2">
                             Manage heavy appliances during daylight hours or off-peak times to keep usage in lower slabs.
                         </p>
+                        <p className="mt-3 text-xs text-slate-500">
+                            Rates as of {TARIFF_METADATA.asOfDate}, source:{' '}
+                            {TARIFF_METADATA.sourceUrl ? (
+                                <a href={TARIFF_METADATA.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline text-emerald-700">
+                                    {TARIFF_METADATA.sourceLabel}
+                                </a>
+                            ) : (
+                                <span>{TARIFF_METADATA.sourceLabel}</span>
+                            )}
+                        </p>
                     </section>
 
                     <section className="bg-[#001a4a] text-white rounded-2xl p-6 shadow-lg">
@@ -390,7 +414,7 @@ export default function ElectricityBillEstimator({
                 <section className="space-y-3 border-t border-slate-100 pt-6">
                     <h3 className="text-xl font-bold text-[#001a4a]">NEPRA Uniform National Tariff & DISCO Coverage</h3>
                     <p className="text-sm leading-7 text-slate-700">
-                        Under Pakistan's national uniform electricity tariff notified by the Ministry of Energy under <a href="https://nepra.org.pk/" target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-700 underline hover:text-emerald-800">NEPRA Consumer-End Tariff Determinations</a> (checked November 2026), the exact same base slab rates apply identically across all distribution companies, including <strong>LESCO</strong> (Lahore), <strong>IESCO</strong> (Islamabad/Rawalpindi), <strong>MEPCO</strong> (Multan), <strong>FESCO</strong> (Faisalabad), <strong>GEPCO</strong> (Gujranwala), <strong>PESCO</strong> (Peshawar), <strong>HESCO</strong> (Hyderabad), <strong>SEPCO</strong> (Sukkur), <strong>QESCO</strong> (Quetta), and <strong>K-Electric</strong> (Karachi). Minor differences between your actual monthly bills across DISCOs arise solely from monthly variable Fuel Charges Adjustments (FCA/FPA), quarterly adjustments (QTA), and municipal electricity duties.
+                        Under Pakistan's national uniform electricity tariff ({TARIFF_METADATA.sourceLabel}), the exact same base slab rates apply identically across all distribution companies, including <strong>LESCO</strong> (Lahore), <strong>IESCO</strong> (Islamabad/Rawalpindi), <strong>MEPCO</strong> (Multan), <strong>FESCO</strong> (Faisalabad), <strong>GEPCO</strong> (Gujranwala), <strong>PESCO</strong> (Peshawar), <strong>HESCO</strong> (Hyderabad), <strong>SEPCO</strong> (Sukkur), <strong>QESCO</strong> (Quetta), and <strong>K-Electric</strong> (Karachi). Minor differences between your actual monthly bills across DISCOs arise solely from monthly variable Fuel Charges Adjustments (FCA/FPA), quarterly adjustments (QTA), and municipal electricity duties.
                     </p>
                     <p className="text-sm leading-7 text-slate-700">
                         Tariff slabs distinguish strictly between <strong>Protected Consumers</strong> (using 200 or fewer units consecutively for six months, who receive subsidized tiered pricing with previous-slab benefits) and <strong>Unprotected Consumers</strong> (whose entire monthly consumption is billed non-telescopically at the highest applicable slab rate).
@@ -403,7 +427,7 @@ export default function ElectricityBillEstimator({
                             <h4 className="font-bold text-slate-900 text-sm">Official Regulatory Sources &amp; Calculation Assumptions</h4>
                         </div>
                         <p className="text-xs text-slate-600 leading-relaxed">
-                            Base domestic tariff slabs are calibrated against the official <a href="https://nepra.org.pk/" target="_blank" rel="noopener noreferrer" className="text-emerald-700 underline font-semibold hover:text-[#001a4a]">NEPRA Domestic Tariff Schedule</a> (National Uniform Tariff notified by the Ministry of Energy). Checked: November 2026.
+                            Base domestic tariff slabs: {TARIFF_METADATA.sourceLabel} ({TARIFF_METADATA.asOfDate}).
                         </p>
                         <p className="text-xs text-slate-500 leading-relaxed">
                             *Note: Fuel Charges Adjustments (FCA/FPA) and quarterly adjustments are illustrative estimates reflecting average historical recoveries and vary on your actual utility invoice.
@@ -431,7 +455,7 @@ export default function ElectricityBillEstimator({
                                     { units: 300, category: 'unprotected', label: '300 Units', categoryLabel: 'Unprotected', rateLabel: 'Progressive up to Rs 33.10 / unit', isCliff: false },
                                     { units: 500, category: 'unprotected', label: '500 Units', categoryLabel: 'Unprotected', rateLabel: 'Progressive up to Rs 40.22 / unit', isCliff: false },
                                     { units: 700, category: 'unprotected', label: '700 Units', categoryLabel: 'Unprotected', rateLabel: 'Progressive up to Rs 42.76 / unit', isCliff: false },
-                                    { units: 701, category: 'unprotected', label: '701 Units', categoryLabel: 'Unprotected', rateLabel: 'Progressive up to Rs 47.69 / unit', isCliff: false },
+                                    { units: 701, category: 'unprotected', label: '701 Units', categoryLabel: 'Unprotected', rateLabel: `Progressive up to Rs ${TOP_SLAB_RATE.toFixed(2)} / unit`, isCliff: false },
                                 ].map((row) => {
                                     const calc = calculatePakistanElectricityBill(row.units, 'lesco', row.category);
                                     return (
@@ -480,7 +504,7 @@ export default function ElectricityBillEstimator({
                         <div className="flex items-center gap-2">
                             <span className="flex h-2.5 w-2.5 rounded-full bg-amber-600" />
                             <h4 className="font-bold text-slate-900 text-base">
-                                Current NEPRA Tariff & Adjustment Schedule (Consumer-End Tariff Schedule, Checked November 2026)
+                                Current Tariff & Adjustment Schedule ({TARIFF_METADATA.sourceLabel})
                             </h4>
                         </div>
                         <p className="text-sm leading-relaxed text-slate-700">

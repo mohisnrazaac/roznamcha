@@ -108,5 +108,16 @@ for path in /features /templates /templates/50k-salary-survival-guide /about /co
     fi
 done
 
+# Check that no non-allowlisted .php files exist in public_html/ (via local/FTP/SSH listing, not HTTP)
+if [[ -n "${PUBLIC_HTML_DIR:-}" && -d "${PUBLIC_HTML_DIR}" ]]; then
+    STRAY_PHP="$(find "${PUBLIC_HTML_DIR}" -maxdepth 1 -name '*.php' ! -name 'index.php' -print)"
+    if [[ -n "${STRAY_PHP}" ]]; then
+        log "FAIL: Non-allowlisted PHP files in ${PUBLIC_HTML_DIR}: ${STRAY_PHP}"
+        FAIL=1
+    else
+        log "PASS: Only index.php present in ${PUBLIC_HTML_DIR}"
+    fi
+fi
+
 log "=== post-deploy-check.sh finished (FAIL=${FAIL}) ==="
 exit "${FAIL}"

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculatePakistanElectricityBill } from '../../resources/js/lib/electricityTariff.js';
+import { calculatePakistanElectricityBill, TARIFF_METADATA, TOP_SLAB_RATE } from '../../resources/js/lib/electricityTariff.js';
 
 /**
  * Hand-computed expected values for NEPRA Tariff A-1 (FY 2026-27):

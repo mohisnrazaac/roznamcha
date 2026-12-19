@@ -39,7 +39,9 @@ export default function BlogShow(props) {
     const hasActivationWidget = showCalculator || Boolean(featureHooks?.prefill?.category);
     const metaItems = [
         { label: 'Published', value: post?.published_label },
-        post?.updated_label ? { label: 'Updated', value: post.updated_label } : null,
+        post?.updated_label && post.updated_label !== post?.published_label
+            ? { label: 'Last updated', value: post.updated_label }
+            : null,
         post?.reading_time_label ? { label: 'Reading time', value: post.reading_time_label } : null,
     ].filter(Boolean);
 

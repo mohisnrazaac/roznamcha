@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from '@inertiajs/react';
 import PublicLayout from '../../Layouts/PublicLayout';
 import SeoHead from '../../Components/SeoHead';
+import AuthorEditorialBlock from '../../Components/AuthorEditorialBlock';
 import { seoContent, buildWebPageSchema } from '../../lib/seo';
 
 const firstClickPages = [
@@ -302,6 +303,9 @@ export default function Home({ featuredGuides = [], seo: seoProp, jsonLd: jsonLd
                     </section>
                 )}
             </section>
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-12">
+                <AuthorEditorialBlock />
+            </div>
         </PublicLayout>
     );
 }

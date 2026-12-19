@@ -31,12 +31,12 @@ class SecurityHeaders
         if (app()->isProduction()) {
             $response->headers->set('Content-Security-Policy', implode('; ', [
                 "default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'self'", "form-action 'self'",
-                "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms",
+                "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms",
                 "style-src 'self' 'unsafe-inline'",
                 "img-src 'self' data: blob: https://*.googlesyndication.com https://*.google.com https://*.googleusercontent.com https://*.gstatic.com https://*.doubleclick.net https://www.google-analytics.com https://www.clarity.ms https://c.clarity.ms",
                 "font-src 'self' data:",
-                "connect-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://www.google-analytics.com https://*.google-analytics.com https://www.clarity.ms https://*.clarity.ms",
-                "frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net",
+                "connect-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.google-analytics.com https://*.google-analytics.com https://www.clarity.ms https://*.clarity.ms",
+                "frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google",
                 "worker-src 'self' blob:", 'upgrade-insecure-requests',
             ]));
         }

@@ -301,17 +301,6 @@
                 Interactive calculators work best with JavaScript enabled, though all guides and baseline estimates remain readable above.
             </div>
         </noscript>
-        <script>
-            // Service worker registration
-            if ('serviceWorker' in navigator) {
-                window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('/service-worker.js')
-                        .catch((error) => {
-                            console.error('Service worker registration failed:', error)
-                        })
-                })
-            }
-        </script>
         <!-- release: {{ \App\Support\AppRelease::get() }} -->
     </body>
 </html>

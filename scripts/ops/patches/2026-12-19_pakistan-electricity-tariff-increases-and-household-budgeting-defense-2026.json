@@ -1,13 +1,7 @@
 {
-  "description": "Replace NEPRA root link with verified Consumer-End Applicable Tariff deep link",
+  "description": "UNVERIFIED: removed 2019 NEPRA Electricity Bill.php link; awaiting official FY2026-27 SRO PDF",
   "rollback_note": "server-ops.sh --rollback db-patch 2026-12-19_pakistan-electricity-tariff-increases-and-household-budgeting-defense-2026",
   "table": "blog_posts",
   "where": { "slug": "pakistan-electricity-tariff-increases-and-household-budgeting-defense-2026" },
-  "replacements": [
-    {
-      "column": "content",
-      "find": "https://nepra.org.pk/",
-      "replace": "https://nepra.org.pk/consumer%20affairs/Electricity%20Bill.php"
-    }
-  ]
+  "replacements": []
 }

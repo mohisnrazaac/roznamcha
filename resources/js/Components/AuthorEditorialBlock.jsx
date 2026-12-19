@@ -54,7 +54,7 @@ export default function AuthorEditorialBlock({
                         <p className="text-xs text-slate-500">Written by the founder, with sources listed at the end of each guide.</p>
                     </div>
                     <p className="text-xs leading-relaxed text-slate-600">
-                        Sources are listed at the end of each guide. This is general information, not financial, tax or legal advice.
+                        This is general information, not financial, tax or legal advice.
                     </p>
 
                     {showGovernanceLinks ? (

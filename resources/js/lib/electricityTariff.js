@@ -5,11 +5,13 @@
  */
 
 export const TARIFF_METADATA = {
-    asOfDate: '19 December 2026',
+    asOfDate: 'FY 2026-27',
     financialYear: 'FY 2026-27',
-    sourceLabel: 'NEPRA Consumer-End Applicable Tariff (Tariff A-1)',
-    sourceUrl: 'https://nepra.org.pk/consumer%20affairs/Electricity%20Bill.php',
+    sourceLabel: 'Rates as reported for FY2026-27 (official notification pending verification)',
+    sourceUrl: null,
 };
+
+export const TOP_SLAB_RATE = 47.69;
 
 export const SLAB_THRESHOLDS = {
     LIFELINE: 50,
