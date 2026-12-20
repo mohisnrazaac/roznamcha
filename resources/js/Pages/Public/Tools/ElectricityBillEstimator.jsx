@@ -147,6 +147,7 @@ export default function ElectricityBillEstimator({
                 body: JSON.stringify({
                     units_used: clampNumber(form.units_used, 1),
                     user_category: form.user_category,
+                    fpa_rate: Number(form.fpa_rate),
                 }),
             });
 
@@ -417,7 +418,7 @@ export default function ElectricityBillEstimator({
                         Under Pakistan's national uniform electricity tariff ({TARIFF_METADATA.sourceLabel}), the exact same base slab rates apply identically across all distribution companies, including <strong>LESCO</strong> (Lahore), <strong>IESCO</strong> (Islamabad/Rawalpindi), <strong>MEPCO</strong> (Multan), <strong>FESCO</strong> (Faisalabad), <strong>GEPCO</strong> (Gujranwala), <strong>PESCO</strong> (Peshawar), <strong>HESCO</strong> (Hyderabad), <strong>SEPCO</strong> (Sukkur), <strong>QESCO</strong> (Quetta), and <strong>K-Electric</strong> (Karachi). Minor differences between your actual monthly bills across DISCOs arise solely from monthly variable Fuel Charges Adjustments (FCA/FPA), quarterly adjustments (QTA), and municipal electricity duties.
                     </p>
                     <p className="text-sm leading-7 text-slate-700">
-                        Tariff slabs distinguish strictly between <strong>Protected Consumers</strong> (using 200 or fewer units consecutively for six months, who receive subsidized tiered pricing with previous-slab benefits) and <strong>Unprotected Consumers</strong> (whose entire monthly consumption is billed non-telescopically at the highest applicable slab rate).
+                        Tariff slabs distinguish strictly between <strong>Protected Consumers</strong> (using 200 or fewer units consecutively for six months, who receive subsidized tiered pricing) and <strong>Unprotected Consumers</strong> (billed under our progressive slab assumption across each consumption tier, matching the worked-examples table below).
                     </p>
 
                     {/* Official Data Source & Assumptions Callout */}

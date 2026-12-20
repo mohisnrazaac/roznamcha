@@ -123,7 +123,7 @@ class PublicToolsCalculatorsTest extends TestCase
             ]);
 
         $json = $response->json();
-        $this->assertSame(2000.0, (float) $json['slab_cost']);
+        $this->assertSame(1704.5, (float) $json['slab_cost']);
         $this->assertGreaterThan((float) $json['slab_cost'], (float) $json['total_bill']);
     }
 

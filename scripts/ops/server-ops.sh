@@ -346,7 +346,7 @@ if (\$action === 'purge-cache') {
             } else {
                 \$newContent = str_replace(\$find, \$find . \$patch['append_html'], \$row['content']);
             }
-            \$upd = \$pdo->prepare('UPDATE blog_posts SET content = ? WHERE id = ?');
+            \$upd = \$pdo->prepare('UPDATE blog_posts SET content = ?, updated_at = NOW() WHERE id = ?');
             \$upd->execute([\$newContent, \$row['id']]);
             Illuminate\Support\Facades\Artisan::call('cache:purge-public');
             @unlink(__FILE__);

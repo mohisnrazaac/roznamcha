@@ -1,0 +1,10 @@
+[
+  { "units": 100, "category": "protected", "expectedTotal": 1630 },
+  { "units": 200, "category": "protected", "expectedTotal": 3275 },
+  { "units": 201, "category": "unprotected", "expectedTotal": 8181 },
+  { "units": 250, "category": "unprotected", "expectedTotal": 10484 },
+  { "units": 300, "category": "unprotected", "expectedTotal": 12833 },
+  { "units": 500, "category": "unprotected", "expectedTotal": 23995 },
+  { "units": 700, "category": "unprotected", "expectedTotal": 38240 },
+  { "units": 701, "category": "unprotected", "expectedTotal": 38309 }
+]

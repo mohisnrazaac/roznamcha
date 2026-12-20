@@ -109,7 +109,10 @@ for path in /features /templates /templates/50k-salary-survival-guide /about /co
 done
 
 # Check that no non-allowlisted .php files exist in public_html/ (via local/FTP/SSH listing, not HTTP)
-if [[ -n "${PUBLIC_HTML_DIR:-}" && -d "${PUBLIC_HTML_DIR}" ]]; then
+if [[ -z "${PUBLIC_HTML_DIR:-}" || ! -d "${PUBLIC_HTML_DIR}" ]]; then
+    log "FAIL: PUBLIC_HTML_DIR is unset or not a directory; cannot verify stray PHP files"
+    FAIL=1
+else
     STRAY_PHP="$(find "${PUBLIC_HTML_DIR}" -maxdepth 1 -name '*.php' ! -name 'index.php' -print)"
     if [[ -n "${STRAY_PHP}" ]]; then
         log "FAIL: Non-allowlisted PHP files in ${PUBLIC_HTML_DIR}: ${STRAY_PHP}"
