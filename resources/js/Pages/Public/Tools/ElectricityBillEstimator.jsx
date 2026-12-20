@@ -75,7 +75,7 @@ export default function ElectricityBillEstimator({
     const [form, setForm] = React.useState({
         units_used: prefilledInputs.units_used ?? defaults?.units_used ?? 250,
         user_category: prefilledInputs.user_category ?? defaults?.user_category ?? 'unprotected',
-        fpa_rate: 1.5,
+        fpa_rate: (prefilledInputs.user_category ?? defaults?.user_category ?? 'unprotected') === 'protected' ? 2.0 : 3.0,
     });
 
     const defaultAppliances = React.useMemo(() => {
@@ -260,7 +260,7 @@ export default function ElectricityBillEstimator({
 
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 space-y-1">
                         <p>GST applied in estimate: {effectiveGst}%</p>
-                        <p>FPA/FCA is editable above (default Rs 1.50/unit).</p>
+                        <p>FPA/FCA is editable above (default Rs 2.00/unit protected, Rs 3.00/unit unprotected).</p>
                     </div>
 
                     {error ? (
@@ -391,7 +391,7 @@ export default function ElectricityBillEstimator({
                 <section className="space-y-3">
                     <h3 className="text-xl font-bold text-[#001a4a]">Methodology & Calculation Mechanics</h3>
                     <p className="text-sm leading-7 text-slate-700">
-                        Residential electricity billing in Pakistan follows a multi-tier tariff schedule specified by NEPRA across consumption brackets (1–100, 101–200, 201–300, 301–400, 401–500, 501–600, 601–700, and 701+ units). Protected consumers (≤200 units) receive tiered previous-slab benefits, while unprotected consumers are billed non-telescopically at the rate of their highest applicable bracket.
+                        Residential electricity billing in Pakistan follows a multi-tier tariff schedule across consumption brackets (1–100, 101–200, 201–300, 301–400, 401–500, 501–600, 601–700, and 701+ units). Protected consumers (≤200 units) receive subsidized tiered pricing, while unprotected consumers are billed under our progressive slab assumption across each consumption tier, matching the worked-examples table below.
                     </p>
                     <p className="text-sm leading-7 text-slate-700">
                         <code className="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-[#001a4a]">
